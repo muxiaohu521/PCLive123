@@ -65,26 +65,41 @@
       <div class="toolbar-spacer" />
     </div>
 
-    <div class="panel-body">
+    <div class="panel-body" ref="bodyRef">
       <div class="section" v-if="store.localVideoList.length > 0">
-        <div class="video-list">
-          <div
-            v-for="video in store.localVideoList"
-            :key="video.filePath"
-            class="video-item"
-            :class="{ active: store.currentLocalVideo?.filePath === video.filePath }"
-            @click="onSelectVideo(video)"
-          >
-            <div class="video-left">
-              <span class="video-indicator" v-if="store.currentLocalVideo?.filePath === video.filePath">▶</span>
-              <span class="video-icon">🎬</span>
-              <div class="video-info">
-                <span class="video-name" :title="video.name">{{ video.name }}</span>
-                <span class="video-path" :title="video.filePath">{{ video.filePath }}</span>
+        <div v-for="grp in videoGroups" :key="grp.key" class="video-group">
+          <div class="group-header">
+            <span class="group-name" :title="grp.path">{{ grp.name }}</span>
+            <span class="group-count">{{ grp.videos.length }}</span>
+            <el-button
+              link
+              :icon="Delete"
+              size="small"
+              class="group-del-btn"
+              :title="grp.isGroup ? '删除整个分组' : '清空未分组'"
+              @click="onDeleteGroup(grp)"
+            />
+          </div>
+          <div class="video-list">
+            <div
+              v-for="video in grp.videos"
+              :key="video.filePath"
+              class="video-item"
+              :class="{ active: store.currentLocalVideo?.filePath === video.filePath }"
+              :ref="(el) => setVideoRef(el as HTMLElement | null, store.currentLocalVideo?.filePath === video.filePath)"
+              @click="onSelectVideo(video)"
+            >
+              <div class="video-left">
+                <span class="video-indicator" v-if="store.currentLocalVideo?.filePath === video.filePath">▶</span>
+                <span class="video-icon">🎬</span>
+                <div class="video-info">
+                  <span class="video-name" :title="video.name">{{ video.name }}</span>
+                  <span class="video-path" :title="video.filePath">{{ video.filePath }}</span>
+                </div>
               </div>
-            </div>
-            <div class="video-actions">
-              <el-button link :icon="Delete" size="small" @click.stop="onDeleteVideo(video)" title="移除" />
+              <div class="video-actions">
+                <el-button link :icon="Delete" size="small" @click.stop="onDeleteVideo(video)" title="移除" />
+              </div>
             </div>
           </div>
         </div>
@@ -101,7 +116,7 @@
     <div class="panel-footer">
       <div class="footer-row">
         <span class="shortcut">↑↓ 切换视频</span>
-        <span class="shortcut">Tab 关闭</span>
+        <span class="shortcut">Esc 关闭</span>
       </div>
     </div>
 
@@ -130,7 +145,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, nextTick } from 'vue'
 import { Close, FolderAdd, Delete, VideoCamera, Plus, Edit } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useAppStore } from '@/store'
@@ -146,6 +161,39 @@ const emit = defineEmits<{
 const store = useAppStore()
 
 const isElectron = computed(() => checkIsElectron())
+
+// 当前播放项自动滚动同步：自动切换（顺序/随机/单曲循环）后，让选中项始终可见
+const bodyRef = ref<HTMLElement | null>(null)
+const currentVideoEl = ref<HTMLElement | null>(null)
+
+function setVideoRef(el: HTMLElement | null, isActive: boolean) {
+  if (isActive && el) {
+    currentVideoEl.value = el
+  }
+}
+
+function scrollVideoIntoView(el: HTMLElement) {
+  const container = bodyRef.value
+  if (!container) return
+  const ctRect = container.getBoundingClientRect()
+  const elRect = el.getBoundingClientRect()
+  const targetTop = container.scrollTop + elRect.top - ctRect.top - ctRect.height / 2 + elRect.height / 2
+  container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' })
+}
+
+watch(() => store.currentLocalVideo, () => {
+  nextTick(() => {
+    if (currentVideoEl.value) scrollVideoIntoView(currentVideoEl.value)
+  })
+})
+
+watch(() => store.showLocalVideoList, (show) => {
+  if (show) {
+    nextTick(() => {
+      if (currentVideoEl.value) scrollVideoIntoView(currentVideoEl.value)
+    })
+  }
+})
 
 // 分支选择器
 const activeBranchId = ref(store.activeLocalVideoBranchId)
@@ -230,7 +278,7 @@ async function onImportFile() {
     const result = await window.electronAPI!.openMediaFile({
       title: '选择视频文件',
       filters: [
-        { name: '媒体文件', extensions: ['mp4', 'mkv', 'avi', 'mov', 'wmv', 'flv', 'webm', 'm4v', 'ts', 'mts', 'm2ts', 'ogv', '3gp', '3g2', 'asf', 'vob', 'rmvb', 'divx', 'mp3', 'm4a', 'aac', 'wav', 'flac', 'opus', 'wma', 'ape', 'alac', 'aiff', 'aif', 'ogg'] },
+        { name: '媒体文件', extensions: ['mp4', 'mkv', 'avi', 'mov', 'wmv', 'flv', 'webm', 'm4v', 'ts', 'mts', 'm2ts', 'ogv', '3gp', '3g2', 'asf', 'vob', 'rmvb', 'divx', 'mp3', 'm4a', 'aac', 'wav', 'flac', 'opus', 'wma', 'ape', 'alac', 'aiff', 'aif', 'ogg', 'oga', 'amr', 'awb', 'ac3', 'eac3', 'dts', 'dtshd', 'pcm', 'lpcm', 'spx'] },
         { name: '所有文件', extensions: ['*'] },
       ],
     })
@@ -271,6 +319,69 @@ const activeBranchName = computed(() => {
   return branch?.name || '默认列表'
 })
 
+interface VideoGroup {
+  key: string
+  name: string
+  path: string
+  isGroup: boolean
+  videos: LocalVideoItem[]
+}
+
+function folderName(path: string): string {
+  const trimmed = path.replace(/[\\/]+$/, '')
+  const idx = Math.max(trimmed.lastIndexOf('\\'), trimmed.lastIndexOf('/'))
+  return idx >= 0 ? trimmed.slice(idx + 1) : trimmed
+}
+
+// 将当前分支的视频按「文件夹分组」聚合：通过「导入文件夹」加入的视频携带 group（文件夹路径），
+// 单文件导入的视频 group 为空，归入「未分组」。
+const videoGroups = computed<VideoGroup[]>(() => {
+  const groups = new Map<string, VideoGroup>()
+  const ungrouped: LocalVideoItem[] = []
+  for (const v of store.localVideoList) {
+    if (v.group) {
+      let g = groups.get(v.group)
+      if (!g) {
+        g = { key: v.group, name: folderName(v.group), path: v.group, isGroup: true, videos: [] }
+        groups.set(v.group, g)
+      }
+      g.videos.push(v)
+    } else {
+      ungrouped.push(v)
+    }
+  }
+  const result: VideoGroup[] = [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, 'zh-CN'))
+  if (ungrouped.length > 0) {
+    result.unshift({ key: '__ungrouped__', name: '未分组', path: '', isGroup: false, videos: ungrouped })
+  }
+  return result
+})
+
+async function onDeleteGroup(grp: VideoGroup) {
+  const count = grp.videos.length
+  const title = grp.isGroup ? '删除分组' : '清空未分组'
+  const message = grp.isGroup
+    ? `确定要删除分组 "${grp.name}" 吗？该分组包含 ${count} 个视频，将从列表中移除（不会删除磁盘文件）。`
+    : `确定要清空「未分组」吗？将移除 ${count} 个视频（不会删除磁盘文件）。`
+  try {
+    await ElMessageBox.confirm(message, title, {
+      confirmButtonText: '删除',
+      cancelButtonText: '取消',
+      type: 'warning',
+    })
+    const removed = grp.isGroup
+      ? store.removeLocalVideoGroup(grp.key)
+      : store.removeUngroupedLocalVideos()
+    if (removed > 0) {
+      ElMessage.success(grp.isGroup
+        ? `已删除分组 "${grp.name}"（${removed} 个视频）`
+        : `已清空未分组（${removed} 个视频）`)
+    }
+  } catch {
+    // 用户取消
+  }
+}
+
 async function onImportFolder() {
   if (!isElectron.value) {
     ElMessage.warning('导入功能仅支持 Electron 环境')
@@ -292,6 +403,7 @@ async function onImportFolder() {
       filePath: f.filePath,
       size: f.size,
       addedAt: Date.now(),
+      group: dirResult.directoryPath,
     }))
 
     const added = store.addLocalVideos(videos)
@@ -467,6 +579,46 @@ function onDeleteVideo(video: LocalVideoItem) {
 
 .section {
   padding: 0 8px;
+}
+
+.video-group {
+  margin-bottom: 6px;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  font-size: 12px;
+  color: #999;
+}
+
+.group-name {
+  font-weight: 600;
+  color: #ccc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.group-count {
+  flex-shrink: 0;
+  color: #555;
+}
+
+.group-del-btn {
+  color: #888 !important;
+  padding: 4px !important;
+  font-size: 14px !important;
+  flex-shrink: 0;
+}
+
+.group-del-btn:hover {
+  color: #f56c6c !important;
 }
 
 .video-list {

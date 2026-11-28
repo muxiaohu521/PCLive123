@@ -83,8 +83,26 @@ function Install-NodeJs {
 
 function Get-NodeBin {
     $nodeBin = $null
-    $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
-    if ($nodeCmd) { $nodeBin = Split-Path $nodeCmd.Source -Parent }
+    # 优先使用 E:\tools\app\node 中版本号最高的 Node.js（优先最新版）
+    $preferRoot = "E:\tools\app\node"
+    if (Test-Path $preferRoot) {
+        $best = Get-ChildItem -LiteralPath $preferRoot -Directory -ErrorAction SilentlyContinue |
+            Where-Object { Test-Path (Join-Path $_.FullName "node.exe") } |
+            Sort-Object -Descending -Property @{
+                Expression = {
+                    $m = [regex]::Match($_.Name, "v(\d+)\.(\d+)\.(\d+)")
+                    if ($m.Success) { [version]($m.Groups[1].Value + "." + $m.Groups[2].Value + "." + $m.Groups[3].Value) }
+                    else { [version]"0.0.0" }
+                }
+            } |
+            Select-Object -First 1
+        if ($best) { $nodeBin = $best.FullName }
+        elseif (Test-Path (Join-Path $preferRoot "node.exe")) { $nodeBin = $preferRoot }
+    }
+    if (-not $nodeBin) {
+        $nodeCmd = Get-Command node -ErrorAction SilentlyContinue
+        if ($nodeCmd) { $nodeBin = Split-Path $nodeCmd.Source -Parent }
+    }
     if (-not $nodeBin) {
         $localNode = Join-Path $projectRoot "tools\node"
         if (Test-Path "$localNode\node.exe") { $nodeBin = $localNode }
@@ -161,16 +179,24 @@ Write-Host ""
 Write-Host "[STEP 1] Cleaning old build..." -ForegroundColor Yellow
 
 # --- 强制杀掉所有可能占用文件的进程 ---
-# 注意：绝不杀 node 进程！IDE/终端依赖 Node.js 运行
+# 注意 1：绝不杀 node 进程！IDE/终端依赖 Node.js 运行
+# 注意 2：绝不按进程名盲杀 electron.exe —— 那会连带杀掉本机其它 Electron 应用
+#        （VS Code / Slack / 其它项目的调试实例），所以必须校验进程可执行文件路径
+#        落在本项目目录内才允许结束。
 $killNames = @("PCLive", "electron")
 $killedAny = $false
+$rootPrefix = $projectRoot.TrimEnd('\') + '\'
 foreach ($pn in $killNames) {
-    $procs = @(Get-Process -Name $pn -ErrorAction SilentlyContinue)
-    if ($procs.Count -gt 0) {
-        foreach ($p in $procs) {
-            Write-Host "  Killing: $pn (PID: $($p.Id))" -ForegroundColor Yellow
-            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+    foreach ($p in @(Get-Process -Name $pn -ErrorAction SilentlyContinue)) {
+        $pPath = $null
+        try { $pPath = $p.Path } catch { $pPath = $null }
+        if (-not $pPath) { continue }
+        if (-not $pPath.StartsWith($rootPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+            Write-Host "  Skipped: $pn (PID: $($p.Id)) outside project dir" -ForegroundColor DarkGray
+            continue
         }
+        Write-Host "  Killing: $pn (PID: $($p.Id))" -ForegroundColor Yellow
+        Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
         $killedAny = $true
     }
 }
@@ -264,8 +290,30 @@ if ($CleanOnly) {
 # 3. 前端构建
 # ================================================================
 if (-not $SkipViteBuild) {
+    # 先做类型检查：vite build 只做转译、不做类型校验，类型错误会被静默带进产物。
+    # 与 package.json 的 "build": "vue-tsc --noEmit && vite build" 保持一致。
+    Write-Host "[STEP 2] Type checking (vue-tsc --noEmit)..." -ForegroundColor Yellow
+    Push-Location $projectRoot
+    try {
+        $vueTscBin = Join-Path $projectRoot "node_modules\vue-tsc\bin\vue-tsc.js"
+        if (Test-Path $vueTscBin) {
+            node $vueTscBin --noEmit 2>&1 | ForEach-Object { Write-Host "  $_" -ForegroundColor Gray }
+            if ($LASTEXITCODE -ne 0) {
+                throw "vue-tsc type check failed with code $LASTEXITCODE"
+            }
+            Write-Host "  Type check OK" -ForegroundColor Green
+        } else {
+            Write-Host "  WARNING: vue-tsc not found, skipping type check" -ForegroundColor Yellow
+        }
+    } catch {
+        Write-Host "  ERROR: $($_.Exception.Message)" -ForegroundColor Red
+        exit 1
+    } finally {
+        Pop-Location
+    }
+
     Write-Host "[STEP 2] Building frontend (vite)..." -ForegroundColor Yellow
-    
+
     Push-Location $projectRoot
     try {
         npx vite build 2>&1 | ForEach-Object { Write-Host "  $_" -ForegroundColor Gray }
@@ -294,34 +342,37 @@ Write-Host "[STEP 3] Creating output directory and copying Electron runtime..." 
 New-Item -ItemType Directory -Path $ResourcesDir -Force | Out-Null
 
 # Electron 运行必备文件清单
-$electronFiles = @(
-    "icudtl.dat",             # Unicode/国际化数据 (10 MB, 必需)
-    "snapshot_blob.bin",      # V8 快照 (必需)
+# 注意：清单必须与 node_modules\electron\dist 的实际内容一致。
+# Electron 45 的 dist 已不再提供 libEGL.dll / libGLESv2.dll（ANGLE 已并入 SwiftShader），
+# 若仍按旧清单复制，会连续打印 WARNING，并掩盖真正缺失的关键文件。
+#
+# 分「必需 / 可选」两组：必需文件缺失会导致产物启动失败或渲染/解码异常，
+# 因此直接中止构建；只有可选文件缺失才降级为 WARNING。
+# （上一版把 libEGL.dll/libGLESv2.dll 列在清单里，缺失时只打 WARNING 就继续，
+#  构建照样显示 BUILD COMPLETE —— 这正是问题被掩盖的原因。）
+$electronFilesRequired = @(
+    "icudtl.dat",              # Unicode/国际化数据 (10 MB, 必需)
+    "snapshot_blob.bin",       # V8 快照 (必需)
     "v8_context_snapshot.bin", # V8 上下文快照 (必需)
-    "resources.pak",          # UI 资源 (必需)
+    "resources.pak",           # UI 资源 (必需)
     "chrome_100_percent.pak",  # UI 资源 100% DPI (必需)
     "chrome_200_percent.pak",  # UI 资源 200% DPI (必需)
-    "ffmpeg.dll",             # 音视频编解码 (必需)
-    "d3dcompiler_47.dll",     # Direct3D 编译器 (必需)
-    "libEGL.dll",             # OpenGL ES (必需)
-    "libGLESv2.dll",          # OpenGL ES v2 (必需)
-    "vk_swiftshader.dll",     # Vulkan 软件渲染 (必需)
-    "vulkan-1.dll",           # Vulkan 加载器 (必需)
-    "vk_swiftshader_icd.json" # Vulkan 配置 (必需)
+    "ffmpeg.dll",              # 音视频编解码 (必需)
+    "d3dcompiler_47.dll",      # Direct3D 编译器 (必需)
+    "dxcompiler.dll",          # DXC 着色器编译器 (D3D12/Dawn 必需，Electron 45 新增)
+    "vk_swiftshader.dll",      # Vulkan 软件渲染 (必需)
+    "vulkan-1.dll",            # Vulkan 加载器 (必需)
+    "vk_swiftshader_icd.json", # Vulkan 配置 (必需)
+    "LICENSE",                 # Electron/MIT 许可证 (分发合规必需，必须随产物分发)
+    "LICENSES.chromium.html"   # Chromium 及第三方许可证清单 (分发合规必需)
+)
+$electronFilesOptional = @(
+    "electron_wer.dll"         # Windows 崩溃上报 (可选，缺失不影响启动)
 )
 
-# 跳过无用文件清单
-$skipFiles = @(
-    "LICENSE", "LICENSE.*", "LICENSES.*",  # 许可证文件
-    "*.lib", "*.pdb", "*.map",             # 调试符号
-    "*.d.ts",                               # TypeScript 声明文件
-    "*.md",                                 # 文档
-    "package.json",                         # 各模块的 package.json(非顶层)
-    ".npmignore", ".gitignore"
-)
-
-# 复制必需文件
-foreach ($file in $electronFiles) {
+# 复制必需文件：缺失即中止构建（不再只打 WARNING 让问题流入产物）
+$missingRequired = @()
+foreach ($file in $electronFilesRequired) {
     $srcPath = Join-Path $ElectronDir $file
     $dstPath = Join-Path $OutputDir $file
     if (Test-Path $srcPath) {
@@ -329,7 +380,26 @@ foreach ($file in $electronFiles) {
         $size = (Get-Item $dstPath).Length
         Write-Host ("  Copied: " + $file.PadRight(30) + [math]::Round($size/1MB,2).ToString().PadLeft(8) + " MB") -ForegroundColor Gray
     } else {
-        Write-Host "  WARNING: $file not found in Electron dist" -ForegroundColor Yellow
+        $missingRequired += $file
+    }
+}
+if ($missingRequired.Count -gt 0) {
+    Write-Host "  [ERROR] Electron 运行时必需文件缺失，构建中止：" -ForegroundColor Red
+    foreach ($f in $missingRequired) { Write-Host "    - $f" -ForegroundColor Red }
+    Write-Host "  请重新安装依赖: npm install（或核对 node_modules\electron\dist 的实际内容）" -ForegroundColor Yellow
+    exit 1
+}
+
+# 复制可选文件：缺失只告警
+foreach ($file in $electronFilesOptional) {
+    $srcPath = Join-Path $ElectronDir $file
+    $dstPath = Join-Path $OutputDir $file
+    if (Test-Path $srcPath) {
+        Copy-Item $srcPath -Destination $dstPath -Force
+        $size = (Get-Item $dstPath).Length
+        Write-Host ("  Copied: " + $file.PadRight(30) + [math]::Round($size/1MB,2).ToString().PadLeft(8) + " MB") -ForegroundColor Gray
+    } else {
+        Write-Host "  WARNING: optional file not found: $file" -ForegroundColor DarkYellow
     }
 }
 
@@ -344,16 +414,26 @@ if (Test-Path $electronExe) {
 }
 
 # 只复制 zh-CN 和 en-US locales (节省 ~5MB)
+# zh-CN 缺失会导致界面回退到 en-US 或出现空白菜单，属于关键语言包，缺失即中止。
 $localesDir = Join-Path $OutputDir "locales"
 New-Item -ItemType Directory -Path $localesDir -Force | Out-Null
 $neededLocales = @("zh-CN.pak", "en-US.pak")
+$copiedLocales = @()
 foreach ($locale in $neededLocales) {
     $src = Join-Path (Join-Path $ElectronDir "locales") $locale
     if (Test-Path $src) {
         Copy-Item $src -Destination $localesDir -Force
+        $copiedLocales += $locale
     }
 }
-Write-Host "  Copied: locales (zh-CN, en-US only)" -ForegroundColor Gray
+if ($copiedLocales -notcontains "zh-CN.pak") {
+    Write-Host "  [ERROR] locales\zh-CN.pak 缺失，构建中止（界面将无法正常显示中文）" -ForegroundColor Red
+    exit 1
+}
+if ($copiedLocales -notcontains "en-US.pak") {
+    Write-Host "  WARNING: locales\en-US.pak 缺失（英文界面不可用，不影响中文）" -ForegroundColor Yellow
+}
+Write-Host ("  Copied: locales (" + ($copiedLocales -join ", ") + ")") -ForegroundColor Gray
 
 Write-Host "  Electron runtime OK" -ForegroundColor Green
 Write-Host ""
@@ -377,14 +457,37 @@ if (Test-Path $appDir) {
 New-Item -ItemType Directory -Path $appDir -Force | Out-Null
 
 # --- 5a. 复制 dist/ (Vite 前端构建产物) ---
-$distExcludes = @(
-    ".vite"          # Vite 缓存, 不带
-    "*.map"          # source maps, 不带
-)
+# 排除清单必须在这里真正生效：Copy-Item -Recurse 会无差别全拷，
+# 声明了却不用等于把 .vite 缓存与 sourcemap 一起打进产物。
+$distExcludeDirs = @(".vite")      # Vite 缓存目录
+$distExcludeExts = @(".map")       # source maps
 $distSrc = $DistDir
 $distDst = Join-Path $appDir "dist"
-Copy-Item $distSrc -Destination $distDst -Recurse -Force
-Write-Host "  Copied: dist/" -ForegroundColor Gray
+New-Item -ItemType Directory -Path $distDst -Force | Out-Null
+
+$distCopied = 0
+$distSkipped = 0
+foreach ($f in @(Get-ChildItem $distSrc -Recurse -File -ErrorAction SilentlyContinue)) {
+    $rel = $f.FullName.Substring($distSrc.Length).TrimStart('\')
+    if ($distExcludeExts -contains $f.Extension) {
+        $distSkipped++
+        continue
+    }
+    $segments = $rel.Split('\')
+    if ($segments.Length -gt 1) {
+        $dirSegments = $segments[0..($segments.Length - 2)]
+        if (@($dirSegments | Where-Object { $distExcludeDirs -contains $_ }).Count -gt 0) {
+            $distSkipped++
+            continue
+        }
+    }
+    $target = Join-Path $distDst $rel
+    $targetDir = Split-Path $target -Parent
+    if (-not (Test-Path $targetDir)) { New-Item -ItemType Directory -Path $targetDir -Force | Out-Null }
+    Copy-Item $f.FullName -Destination $target -Force
+    $distCopied++
+}
+Write-Host ("  Copied: dist/ ({0} files, skipped {1})" -f $distCopied, $distSkipped) -ForegroundColor Gray
 
 # --- 5b. 复制 electron/ (主进程) ---
 $electronSrcDir = $ElectronSrc
@@ -405,15 +508,33 @@ if (Test-Path $dataDir) {
 }
 
 # --- 5d. 复制 package.json (只保留必要字段) ---
-$pkgJson = Get-Content (Join-Path $projectRoot "package.json") -Raw | ConvertFrom-Json
+# 编码安全（关键）：必须显式按 UTF-8 读取，并以 UTF-8(无 BOM) 写出。
+# Windows PowerShell 5.1 的 Get-Content / Set-Content 默认使用系统 ANSI 代码页(GBK)：
+# 读 UTF-8 中文时按 GBK 解码，写回时再按 GBK 编码，大部分字节恰好还原，但 GBK 无法
+# 配对的字节会退化成 '?'，生成「非法 UTF-8」的 package.json（实测 E7 AB AF → E7 AB 3F）。
+# Electron 45 (Node 22+) 的 package.json 读取器严格校验编码，会直接抛
+# "Invalid package config"，主进程在第一个 require 处即崩溃（弹窗 Uncaught Exception）。
+$pkgJsonPath = Join-Path $projectRoot "package.json"
+$pkgJson = [System.IO.File]::ReadAllText($pkgJsonPath, [System.Text.Encoding]::UTF8) | ConvertFrom-Json
 $minimalPkg = @{
     name = $pkgJson.name
     version = $pkgJson.version
     description = $pkgJson.description
     main = $pkgJson.main
 }
-$minimalPkg | ConvertTo-Json -Depth 3 | Set-Content (Join-Path $appDir "package.json")
-Write-Host "  Copied: package.json (minimal)" -ForegroundColor Gray
+$dstPkg = Join-Path $appDir "package.json"
+$jsonText = $minimalPkg | ConvertTo-Json -Depth 3
+[System.IO.File]::WriteAllText($dstPkg, $jsonText, (New-Object System.Text.UTF8Encoding($false)))
+
+# 写后校验：用严格 UTF-8 解码器复检，任何非法字节序列立即报错，避免打包出无法启动的产物
+try {
+    $strictUtf8 = New-Object System.Text.UTF8Encoding($false, $true)
+    $null = $strictUtf8.GetString([System.IO.File]::ReadAllBytes($dstPkg))
+} catch {
+    Write-Host "  [ERROR] package.json 含非法 UTF-8 字节序列，构建中止" -ForegroundColor Red
+    exit 1
+}
+Write-Host "  Copied: package.json (minimal, UTF-8 no BOM)" -ForegroundColor Gray
 
 # --- 5e. 复制运行时 node_modules ---
 # 自动递归收集所有传递依赖，不再手动维护列表
@@ -558,7 +679,49 @@ Get-ChildItem $nmDest -Recurse -Filter ".travis.yml" -ErrorAction SilentlyContin
 
 Write-Host "  Pruning complete" -ForegroundColor Gray
 
+# --- 5g. 复制 build/ (应用图标等构建期静态资源) ---
+# main.js / float-window.js 都按 __dirname/../build/icon.png 取窗口图标，
+# 开发态与打包态路径一致，所以必须把 build/ 一并放进 app/ 目录。
+$buildResDir = Join-Path $projectRoot "build"
+if (Test-Path $buildResDir) {
+    $buildResDst = Join-Path $appDir "build"
+    Copy-Item $buildResDir -Destination $buildResDst -Recurse -Force
+    $iconFile = Join-Path $buildResDst "icon.png"
+    if (Test-Path $iconFile) {
+        Write-Host ("  Copied: build/ (icon.png " + (Get-Item $iconFile).Length + " bytes)") -ForegroundColor Gray
+    } else {
+        Write-Host "  WARNING: build/ copied but icon.png missing (窗口将使用 Electron 默认图标)" -ForegroundColor Yellow
+    }
+} else {
+    Write-Host "  WARNING: build/ not found, 窗口将使用 Electron 默认图标" -ForegroundColor Yellow
+}
+
 Write-Host "  App source collected OK" -ForegroundColor Green
+
+# --- 5h. 运行时必需资源守卫（Java 解析服务 / 内置 JRE / FFmpeg） ---
+# 便携版直接运行 electron/ 与 data/ 内的资源，以下文件缺失会导致功能静默失效：
+#   - electron/shared/build/**.class  Java 解析服务字节码（解析功能核心）
+#   - electron/shared/lib/*.jar       解析服务依赖（json-20180813.jar）
+#   - electron/jre/bin/java.exe       便携版唯一 java 来源（java-resolver 查找 resourcesPath/jre）
+#   - data/ffmpeg/ffmpeg.exe          内置音视频解码与合并
+# 任一缺失即中止，避免打出「能启动但解析/下载全废」的残包。
+$requiredAssets = @(
+    @{ Path = (Join-Path $appDir "electron\shared\build\com\ysplayer\server\ParseServer.class"); Name = "Java 解析服务字节码 (ParseServer.class)" },
+    @{ Path = (Join-Path $appDir "electron\shared\lib\json-20180813.jar");                    Name = "Java 解析服务依赖 (json-20180813.jar)" },
+    @{ Path = (Join-Path $appDir "electron\jre\bin\java.exe");                                Name = "内置 JRE (jre\bin\java.exe)" },
+    @{ Path = (Join-Path $OutputDir "data\ffmpeg\ffmpeg.exe");                                Name = "内置 FFmpeg (data\ffmpeg\ffmpeg.exe)" }
+)
+$missingAssets = @()
+foreach ($a in $requiredAssets) {
+    if (-not (Test-Path $a.Path)) { $missingAssets += "$($a.Name)  ->  $($a.Path)" }
+}
+if ($missingAssets.Count -gt 0) {
+    Write-Host "  [ERROR] 运行时必需资源缺失，产物将功能残缺，构建中止：" -ForegroundColor Red
+    foreach ($m in $missingAssets) { Write-Host "    - $m" -ForegroundColor Red }
+    Write-Host "  请补齐上述资源后重新构建（详见 .gitignore 末尾「必须上传」清单）。" -ForegroundColor Red
+    exit 1
+}
+Write-Host "  Required runtime assets OK (Java service / JRE / FFmpeg)" -ForegroundColor Green
 
 # 统计 app/ 目录大小
 $appSize = (Get-ChildItem $appDir -Recurse -File | Measure-Object -Property Length -Sum).Sum
@@ -662,14 +825,21 @@ Write-Host ""
 # ================================================================
 # 9. 生成版本信息文件
 # ================================================================
+# 实际 Electron 版本：从 dist\version 读取，避免硬编码与 node_modules 脱节
+$electronVer = "unknown"
+$electronVerFile = Join-Path $ElectronDir "version"
+if (Test-Path $electronVerFile) { $electronVer = (Get-Content $electronVerFile -Raw).Trim() }
 $buildInfo = @"
 Build Date: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
 Node.js:    $nodeVer
-Electron:   28.3.3
+Electron:   $electronVer
 App:        $($pkgJson.name) v$($pkgJson.version)
 Mode:       Portable (no install required)
 "@
-$buildInfo | Out-File (Join-Path $OutputDir "BUILD_INFO.txt") -Encoding utf8
+# 与 package.json 保持同一编码约定：UTF-8 无 BOM。
+# （PS 5.1 的 Out-File -Encoding utf8 会写入 BOM，同脚本里两套编码习惯是下次踩坑的温床）
+$buildInfoPath = Join-Path $OutputDir "BUILD_INFO.txt"
+[System.IO.File]::WriteAllText($buildInfoPath, $buildInfo, (New-Object System.Text.UTF8Encoding($false)))
 
 Write-Host "  BUILD_INFO.txt written" -ForegroundColor Gray
 Write-Host "  Done!" -ForegroundColor Green

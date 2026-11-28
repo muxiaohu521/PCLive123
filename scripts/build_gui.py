@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-PCLive1.3 EXE 打包工具 (GUI)
+PCLive EXE 打包工具 (GUI)
 - 自动检测/下载 Node.js
 - 支持便携版 (解压即用) 和 NSIS 安装版
 - 参考 TVLive1.1 build_gui.py 架构
@@ -20,7 +20,6 @@ import ssl
 import urllib.request
 import urllib.error
 
-VERSION = "1.0.0"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.normpath(os.path.join(SCRIPT_DIR, '..'))
 TOOLS_DIR = os.path.join(PROJECT_ROOT, 'tools')
@@ -31,7 +30,20 @@ PORTABLE_SCRIPT = os.path.join(SCRIPT_DIR, 'build_portable.ps1')
 NODE_MODULES = os.path.join(PROJECT_ROOT, 'node_modules')
 DIST_DIR = os.path.join(PROJECT_ROOT, 'dist')
 
-NODE_VERSION = "20.18.1"
+
+def _read_pkg_meta():
+    """从 package.json 读取应用名/版本，避免版本号在多处硬编码后互相漂移"""
+    try:
+        with open(os.path.join(PROJECT_ROOT, 'package.json'), 'r', encoding='utf-8') as f:
+            pkg = json.load(f)
+        return pkg.get('name', 'PCLive'), pkg.get('version', '0.0.0')
+    except Exception:
+        return 'PCLive', '0.0.0'
+
+
+APP_NAME, VERSION = _read_pkg_meta()
+APP_TITLE = f"{APP_NAME} EXE 打包工具"
+
 NODE_INDEX_URL = "https://nodejs.org/download/release/index.json"
 BUILD_TYPES = {
     "portable": {
@@ -40,7 +52,7 @@ BUILD_TYPES = {
     },
     "nsis": {
         "desc": "NSIS 安装版 (.exe 安装包, electron-builder)",
-        "output": os.path.join(PROJECT_ROOT, "PCLive-portable"),
+        "output": os.path.join(PROJECT_ROOT, "PCLive-installer"),
     },
 }
 
@@ -134,8 +146,8 @@ def download_nodejs(dest_parent, progress_cb=None):
     ctx.check_hostname = False
     ctx.verify_mode = ssl.CERT_NONE
 
-    # 尝试获取最新 LTS
-    node_url = f"https://nodejs.org/dist/v{NODE_VERSION}/node-v{NODE_VERSION}-win-x64.zip"
+    # 获取最新 LTS（不再硬编码版本号，避免与 build_portable.ps1 各写一份后漂移）
+    node_url = None
     try:
         req = urllib.request.Request(NODE_INDEX_URL, headers={'User-Agent': 'Mozilla/5.0'})
         resp = urllib.request.urlopen(req, context=ctx, timeout=15)
@@ -147,6 +159,12 @@ def download_nodejs(dest_parent, progress_cb=None):
                 progress_cb(1, f"找到最新 LTS: {lts['version']}")
     except Exception:
         pass
+
+    if not node_url:
+        raise RuntimeError(
+            "无法查询 Node.js 最新 LTS 版本（网络不可用），请手动安装 Node.js:\n"
+            "  https://nodejs.org/  或  winget install OpenJS.NodeJS.LTS"
+        )
 
     if progress_cb:
         progress_cb(2, "正在下载 Node.js (约 30MB)...")
@@ -269,6 +287,16 @@ class BuildRunner(threading.Thread):
             if not os.path.isfile(vite_output) or self.clean_first:
                 steps.append(("前端构建 (vite build)", self._npx('vite', 'build')))
 
+        # NSIS 模式的前置校验：electron-builder 读 package.json 的 build.win.icon，
+        # 图标缺失会直接构建失败（错误信息还埋在 electron-builder 的长日志里），故先显式检查。
+        if self.build_type == 'nsis':
+            icon = os.path.join(PROJECT_ROOT, 'build', 'icon.png')
+            if not os.path.isfile(icon):
+                self._log(f"[错误] 缺少应用图标: {icon}", "error")
+                self._log("  NSIS 安装包需要 256x256 以上的图标，请先生成 build/icon.png", "error")
+                self.done_cb(False, "缺少 build/icon.png")
+                return
+
         # 2. 打包
         if self.build_type == 'portable':
             ps_args = ['-ExecutionPolicy', 'Bypass', '-File', PORTABLE_SCRIPT, '-OutputName', self.output_name]
@@ -282,7 +310,7 @@ class BuildRunner(threading.Thread):
 
         # 打印头部信息
         self._log("=" * 60, "header")
-        self._log(f"PCLive1.3 打包工具 v{VERSION}", "header")
+        self._log(f"{APP_TITLE} v{VERSION}", "header")
         self._log(f"构建类型: {BUILD_TYPES[self.build_type]['desc']}", "header")
         self._log(f"Node.js:  {self.node_bin}  (v{_get_node_version(self.node_bin)})", "header")
         self._log(f"跳过前端: {'是' if self.skip_vite else '否'}", "header")
@@ -424,7 +452,7 @@ def _walk_files(root):
 class BuildGUI(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title(f"PCLive1.3 EXE 打包工具 v{VERSION}")
+        self.title(f"{APP_TITLE} v{VERSION}")
         self.geometry("860x720")
         self.minsize(700, 580)
         self.resizable(True, True)
@@ -531,7 +559,7 @@ class BuildGUI(tk.Tk):
         bottom.pack(fill=tk.X, pady=(3, 0))
         self.status_label = ttk.Label(bottom, text="就绪")
         self.status_label.pack(side=tk.LEFT)
-        ttk.Label(bottom, text=f"v{VERSION} · PCLive1.3 Electron 打包", foreground="gray").pack(side=tk.RIGHT)
+        ttk.Label(bottom, text=f"v{VERSION} · {APP_NAME} Electron 打包", foreground="gray").pack(side=tk.RIGHT)
 
     # ── 自动检测 ──
 

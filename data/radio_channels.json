@@ -1,0 +1,2740 @@
+{
+  "channels": [
+    {
+      "name": "中国之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E4%B8%AD%E5%9B%BD%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=639&channelName=%E4%B8%AD%E5%9B%BD%E4%B9%8B%E5%A3%B0&cnrId=1",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "经济之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E7%BB%8F%E6%B5%8E%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=2"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=640&channelName=%E7%BB%8F%E6%B5%8E%E4%B9%8B%E5%A3%B0&cnrId=2",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "环球资讯广播",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E7%8E%AF%E7%90%83%E8%B5%84%E8%AE%AF%E5%B9%BF%E6%92%AD"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1091"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=692&channelName=%E7%8E%AF%E7%90%83%E8%B5%84%E8%AE%AF%E5%B9%BF%E6%92%AD&cnrId=1091",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "音乐之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E9%9F%B3%E4%B9%90%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=4"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=641&channelName=%E9%9F%B3%E4%B9%90%E4%B9%8B%E5%A3%B0&cnrId=4",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "中国交通广播",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E4%B8%AD%E5%9B%BD%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=16"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=653&channelName=%E4%B8%AD%E5%9B%BD%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=16",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "文艺之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=9"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=648&channelName=%E6%96%87%E8%89%BA%E4%B9%8B%E5%A3%B0&cnrId=9",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "大湾区之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E5%A4%A7%E6%B9%BE%E5%8C%BA%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=17"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=645&channelName=%E5%A4%A7%E6%B9%BE%E5%8C%BA%E4%B9%8B%E5%A3%B0&cnrId=17",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "经典音乐广播",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E7%BB%8F%E5%85%B8%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=5"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=642&channelName=%E7%BB%8F%E5%85%B8%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=5",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "台海之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E5%8F%B0%E6%B5%B7%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=3"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=643&channelName=%E5%8F%B0%E6%B5%B7%E4%B9%8B%E5%A3%B0&cnrId=3",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "神州之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E7%A5%9E%E5%B7%9E%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=6"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=644&channelName=%E7%A5%9E%E5%B7%9E%E4%B9%8B%E5%A3%B0&cnrId=6",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "香港之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E9%A6%99%E6%B8%AF%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=7"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=646&channelName=%E9%A6%99%E6%B8%AF%E4%B9%8B%E5%A3%B0&cnrId=7",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "民族之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E6%B0%91%E6%97%8F%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=8"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=647&channelName=%E6%B0%91%E6%97%8F%E4%B9%8B%E5%A3%B0&cnrId=8",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "老年之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E8%80%81%E5%B9%B4%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=10"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=649&channelName=%E8%80%81%E5%B9%B4%E4%B9%8B%E5%A3%B0&cnrId=10",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "藏语广播",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E8%97%8F%E8%AF%AD%E5%B9%BF%E6%92%AD"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=12"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=650&channelName=%E8%97%8F%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=12",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "维吾尔语广播",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E7%BB%B4%E5%90%BE%E5%B0%94%E8%AF%AD%E5%B9%BF%E6%92%AD"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=13"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=651&channelName=%E7%BB%B4%E5%90%BE%E5%B0%94%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=13",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "中国乡村之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E4%B8%AD%E5%9B%BD%E4%B9%A1%E6%9D%91%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=11"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=654&channelName=%E4%B8%AD%E5%9B%BD%E4%B9%A1%E6%9D%91%E4%B9%8B%E5%A3%B0&cnrId=11",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "哈萨克语广播",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E5%93%88%E8%90%A8%E5%85%8B%E8%AF%AD%E5%B9%BF%E6%92%AD"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=24"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=655&channelName=%E5%93%88%E8%90%A8%E5%85%8B%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=24",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "南海之声",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E5%8D%97%E6%B5%B7%E4%B9%8B%E5%A3%B0"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=999"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=664&channelName=%E5%8D%97%E6%B5%B7%E4%B9%8B%E5%A3%B0&cnrId=999",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "英语资讯广播 CGTN Radio",
+      "routes": [
+        {
+          "name": "云听",
+          "url": "https://www.radio.cn/pc-portal/erji/radioStation.html?channelName=%E8%8B%B1%E8%AF%AD%E8%B5%84%E8%AE%AF%E5%B9%BF%E6%92%AD%20CGTN%20Radio"
+        },
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1120"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=734&channelName=%E8%8B%B1%E8%AF%AD%E8%B5%84%E8%AE%AF%E5%B9%BF%E6%92%AD%20CGTN%20Radio&cnrId=1120",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "北京新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=33"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%8C%97%E4%BA%AC%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=33",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "北京京津冀之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=34"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%8C%97%E4%BA%AC%E4%BA%AC%E6%B4%A5%E5%86%80%E4%B9%8B%E5%A3%B0&cnrId=34",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河北综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=232"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8C%97%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=232",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河北经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=233"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8C%97%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=233",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河北交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=234"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8C%97%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=234",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河北音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=235"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8C%97%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=235",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河北生活广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=238"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8C%97%E7%94%9F%E6%B4%BB%E5%B9%BF%E6%92%AD&cnrId=238",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河北文艺广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=240"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8C%97%E6%96%87%E8%89%BA%E5%B9%BF%E6%92%AD&cnrId=240",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "山西综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1074"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B1%B1%E8%A5%BF%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=1074",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "内蒙古音乐之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=490"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%86%85%E8%92%99%E5%8F%A4%E9%9F%B3%E4%B9%90%E4%B9%8B%E5%A3%B0&cnrId=490",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "内蒙古蒙古语广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=491"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%86%85%E8%92%99%E5%8F%A4%E8%92%99%E5%8F%A4%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=491",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "内蒙古绿野之声广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=494"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%86%85%E8%92%99%E5%8F%A4%E7%BB%BF%E9%87%8E%E4%B9%8B%E5%A3%B0%E5%B9%BF%E6%92%AD&cnrId=494",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "内蒙古新闻综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=496"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%86%85%E8%92%99%E5%8F%A4%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=496",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "内蒙古交通之声广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=497"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%86%85%E8%92%99%E5%8F%A4%E4%BA%A4%E9%80%9A%E4%B9%8B%E5%A3%B0%E5%B9%BF%E6%92%AD&cnrId=497",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "内蒙古对外广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1006"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%86%85%E8%92%99%E5%8F%A4%E5%AF%B9%E5%A4%96%E5%B9%BF%E6%92%AD&cnrId=1006",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "呼伦贝尔蒙语广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1007"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%91%BC%E4%BC%A6%E8%B4%9D%E5%B0%94%E8%92%99%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=1007",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "呼伦贝尔汉语广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1008"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%91%BC%E4%BC%A6%E8%B4%9D%E5%B0%94%E6%B1%89%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=1008",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "蒙古语综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1087"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%92%99%E5%8F%A4%E8%AF%AD%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=1087",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "辽宁综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1028"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%BE%BD%E5%AE%81%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=1028",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "辽宁交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1029"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%BE%BD%E5%AE%81%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=1029",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "辽宁经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1030"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%BE%BD%E5%AE%81%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=1030",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "辽宁乡村广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1031"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%BE%BD%E5%AE%81%E4%B9%A1%E6%9D%91%E5%B9%BF%E6%92%AD&cnrId=1031",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "辽宁文艺广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1032"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%BE%BD%E5%AE%81%E6%96%87%E8%89%BA%E5%B9%BF%E6%92%AD&cnrId=1032",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "吉林新闻综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=78"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%90%89%E6%9E%97%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=78",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "吉林乡村广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=80"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%90%89%E6%9E%97%E4%B9%A1%E6%9D%91%E5%B9%BF%E6%92%AD&cnrId=80",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "吉林交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=84"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%90%89%E6%9E%97%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=84",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "吉林经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=86"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%90%89%E6%9E%97%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=86",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "延边新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=487"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%BB%B6%E8%BE%B9%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=487",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "延边文艺生活广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=488"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%BB%B6%E8%BE%B9%E6%96%87%E8%89%BA%E7%94%9F%E6%B4%BB%E5%B9%BF%E6%92%AD&cnrId=488",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "黑龙江新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1019"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%BB%91%E9%BE%99%E6%B1%9F%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=1019",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "黑龙江女性广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1020"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%BB%91%E9%BE%99%E6%B1%9F%E5%A5%B3%E6%80%A7%E5%B9%BF%E6%92%AD&cnrId=1020",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "黑龙江音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1021"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%BB%91%E9%BE%99%E6%B1%9F%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=1021",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "黑龙江高校广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1022"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%BB%91%E9%BE%99%E6%B1%9F%E9%AB%98%E6%A0%A1%E5%B9%BF%E6%92%AD&cnrId=1022",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "黑龙江朝语广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1023"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%BB%91%E9%BE%99%E6%B1%9F%E6%9C%9D%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=1023",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "黑龙江爱家频道广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1024"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%BB%91%E9%BE%99%E6%B1%9F%E7%88%B1%E5%AE%B6%E9%A2%91%E9%81%93%E5%B9%BF%E6%92%AD&cnrId=1024",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "黑龙江私家车频道广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1025"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%BB%91%E9%BE%99%E6%B1%9F%E7%A7%81%E5%AE%B6%E8%BD%A6%E9%A2%91%E9%81%93%E5%B9%BF%E6%92%AD&cnrId=1025",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "黑龙江乡村广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1026"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%BB%91%E9%BE%99%E6%B1%9F%E4%B9%A1%E6%9D%91%E5%B9%BF%E6%92%AD&cnrId=1026",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "黑龙江交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1027"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%BB%91%E9%BE%99%E6%B1%9F%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=1027",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "上海东方广播电台",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=152"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E4%B8%8A%E6%B5%B7%E4%B8%9C%E6%96%B9%E5%B9%BF%E6%92%AD%E7%94%B5%E5%8F%B0&cnrId=152",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "上海新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=160"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E4%B8%8A%E6%B5%B7%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=160",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江苏新闻综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=643"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%8B%8F%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=643",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江苏新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=644"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%8B%8F%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=644",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江苏经典流行音乐",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=645"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%8B%8F%E7%BB%8F%E5%85%B8%E6%B5%81%E8%A1%8C%E9%9F%B3%E4%B9%90&cnrId=645",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江苏音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=646"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%8B%8F%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=646",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江苏文艺广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=647"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%8B%8F%E6%96%87%E8%89%BA%E5%B9%BF%E6%92%AD&cnrId=647",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江苏金陵之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=648"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%8B%8F%E9%87%91%E9%99%B5%E4%B9%8B%E5%A3%B0&cnrId=648",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江苏交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=649"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%8B%8F%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=649",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江苏财经广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=650"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%8B%8F%E8%B4%A2%E7%BB%8F%E5%B9%BF%E6%92%AD&cnrId=650",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江苏健康广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=651"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%8B%8F%E5%81%A5%E5%BA%B7%E5%B9%BF%E6%92%AD&cnrId=651",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江苏故事广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=652"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%8B%8F%E6%95%85%E4%BA%8B%E5%B9%BF%E6%92%AD&cnrId=652",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "浙江交通之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=179"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B5%99%E6%B1%9F%E4%BA%A4%E9%80%9A%E4%B9%8B%E5%A3%B0&cnrId=179",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "浙江女主播电台",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=180"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B5%99%E6%B1%9F%E5%A5%B3%E4%B8%BB%E6%92%AD%E7%94%B5%E5%8F%B0&cnrId=180",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "浙江之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=181"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B5%99%E6%B1%9F%E4%B9%8B%E5%A3%B0&cnrId=181",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "浙江民生996",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=182"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B5%99%E6%B1%9F%E6%B0%91%E7%94%9F996&cnrId=182",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "浙江经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=184"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B5%99%E6%B1%9F%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=184",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "浙江城市之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=185"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B5%99%E6%B1%9F%E5%9F%8E%E5%B8%82%E4%B9%8B%E5%A3%B0&cnrId=185",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "浙江悦动之音",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=186"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B5%99%E6%B1%9F%E6%82%A6%E5%8A%A8%E4%B9%8B%E9%9F%B3&cnrId=186",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "安徽新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=516"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%AE%89%E5%BE%BD%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=516",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "安徽经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=517"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%AE%89%E5%BE%BD%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=517",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "安徽音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=518"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%AE%89%E5%BE%BD%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=518",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "安徽生活广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=519"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%AE%89%E5%BE%BD%E7%94%9F%E6%B4%BB%E5%B9%BF%E6%92%AD&cnrId=519",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "安徽交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=520"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%AE%89%E5%BE%BD%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=520",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "安徽农村广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=521"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%AE%89%E5%BE%BD%E5%86%9C%E6%9D%91%E5%B9%BF%E6%92%AD&cnrId=521",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "安徽小说评书广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=522"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%AE%89%E5%BE%BD%E5%B0%8F%E8%AF%B4%E8%AF%84%E4%B9%A6%E5%B9%BF%E6%92%AD&cnrId=522",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "安徽戏曲广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=523"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%AE%89%E5%BE%BD%E6%88%8F%E6%9B%B2%E5%B9%BF%E6%92%AD&cnrId=523",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "安徽旅游广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=524"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%AE%89%E5%BE%BD%E6%97%85%E6%B8%B8%E5%B9%BF%E6%92%AD&cnrId=524",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "福建交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=671"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E7%A6%8F%E5%BB%BA%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=671",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "福建经济电台961",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=672"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E7%A6%8F%E5%BB%BA%E7%BB%8F%E6%B5%8E%E7%94%B5%E5%8F%B0961&cnrId=672",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "福建新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1002"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E7%A6%8F%E5%BB%BA%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=1002",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "福建都市广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1003"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E7%A6%8F%E5%BB%BA%E9%83%BD%E5%B8%82%E5%B9%BF%E6%92%AD&cnrId=1003",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "福建东南广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1005"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E7%A6%8F%E5%BB%BA%E4%B8%9C%E5%8D%97%E5%B9%BF%E6%92%AD&cnrId=1005",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江西新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=254"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%A5%BF%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=254",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江西交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=256"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%A5%BF%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=256",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "江西音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=257"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B1%9F%E8%A5%BF%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=257",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "山东交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=604"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B1%B1%E4%B8%9C%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=604",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "山东体育休闲广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=608"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B1%B1%E4%B8%9C%E4%BD%93%E8%82%B2%E4%BC%91%E9%97%B2%E5%B9%BF%E6%92%AD&cnrId=608",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "山东乡村广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=610"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B1%B1%E4%B8%9C%E4%B9%A1%E6%9D%91%E5%B9%BF%E6%92%AD&cnrId=610",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "山东经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1099"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B1%B1%E4%B8%9C%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=1099",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "山东文艺广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1100"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B1%B1%E4%B8%9C%E6%96%87%E8%89%BA%E5%B9%BF%E6%92%AD&cnrId=1100",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "山东音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1101"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B1%B1%E4%B8%9C%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=1101",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河南新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=113"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8D%97%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=113",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河南戏曲广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=115"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8D%97%E6%88%8F%E6%9B%B2%E5%B9%BF%E6%92%AD&cnrId=115",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河南农村广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=117"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8D%97%E5%86%9C%E6%9D%91%E5%B9%BF%E6%92%AD&cnrId=117",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河南旅游广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=119"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8D%97%E6%97%85%E6%B8%B8%E5%B9%BF%E6%92%AD&cnrId=119",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河南经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=121"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8D%97%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=121",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "河南信息广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1201"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B2%B3%E5%8D%97%E4%BF%A1%E6%81%AF%E5%B9%BF%E6%92%AD&cnrId=1201",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "湖北之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=626"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B9%96%E5%8C%97%E4%B9%8B%E5%A3%B0&cnrId=626",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "湖北妇女儿童广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=627"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B9%96%E5%8C%97%E5%A6%87%E5%A5%B3%E5%84%BF%E7%AB%A5%E5%B9%BF%E6%92%AD&cnrId=627",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "湖北资讯广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=628"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B9%96%E5%8C%97%E8%B5%84%E8%AE%AF%E5%B9%BF%E6%92%AD&cnrId=628",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "湖北交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=629"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B9%96%E5%8C%97%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=629",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "湖北经典音乐",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=630"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B9%96%E5%8C%97%E7%BB%8F%E5%85%B8%E9%9F%B3%E4%B9%90&cnrId=630",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "湖北经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=632"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B9%96%E5%8C%97%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=632",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "湖北生活广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=633"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B9%96%E5%8C%97%E7%94%9F%E6%B4%BB%E5%B9%BF%E6%92%AD&cnrId=633",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "湖南新闻频道",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=387"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B9%96%E5%8D%97%E6%96%B0%E9%97%BB%E9%A2%91%E9%81%93&cnrId=387",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "湖南电台潇湘之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=392"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B9%96%E5%8D%97%E7%94%B5%E5%8F%B0%E6%BD%87%E6%B9%98%E4%B9%8B%E5%A3%B0&cnrId=392",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "湖南年代音乐台",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1000"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B9%96%E5%8D%97%E5%B9%B4%E4%BB%A3%E9%9F%B3%E4%B9%90%E5%8F%B0&cnrId=1000",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广东新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=285"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E4%B8%9C%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=285",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广东股市广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=286"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E4%B8%9C%E8%82%A1%E5%B8%82%E5%B9%BF%E6%92%AD&cnrId=286",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广东音乐之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=287"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E4%B8%9C%E9%9F%B3%E4%B9%90%E4%B9%8B%E5%A3%B0&cnrId=287",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广东文体广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=288"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E4%B8%9C%E6%96%87%E4%BD%93%E5%B9%BF%E6%92%AD&cnrId=288",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广东城市之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=289"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E4%B8%9C%E5%9F%8E%E5%B8%82%E4%B9%8B%E5%A3%B0&cnrId=289",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广东南粤之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=290"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E4%B8%9C%E5%8D%97%E7%B2%A4%E4%B9%8B%E5%A3%B0&cnrId=290",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广东珠江经济台",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=291"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E4%B8%9C%E7%8F%A0%E6%B1%9F%E7%BB%8F%E6%B5%8E%E5%8F%B0&cnrId=291",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广东南方生活广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=292"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E4%B8%9C%E5%8D%97%E6%96%B9%E7%94%9F%E6%B4%BB%E5%B9%BF%E6%92%AD&cnrId=292",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广东羊城交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=293"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E4%B8%9C%E7%BE%8A%E5%9F%8E%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=293",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "深圳交通频率",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=983"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B7%B1%E5%9C%B3%E4%BA%A4%E9%80%9A%E9%A2%91%E7%8E%87&cnrId=983",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "深圳私家车广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=984"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B7%B1%E5%9C%B3%E7%A7%81%E5%AE%B6%E8%BD%A6%E5%B9%BF%E6%92%AD&cnrId=984",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "深圳飞扬971",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=985"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B7%B1%E5%9C%B3%E9%A3%9E%E6%89%AC971&cnrId=985",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广西人民广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1013"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E8%A5%BF%E4%BA%BA%E6%B0%91%E5%B9%BF%E6%92%AD&cnrId=1013",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广西经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1014"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E8%A5%BF%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=1014",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广西教育生活广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1015"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E8%A5%BF%E6%95%99%E8%82%B2%E7%94%9F%E6%B4%BB%E5%B9%BF%E6%92%AD&cnrId=1015",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广西文艺广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1016"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E8%A5%BF%E6%96%87%E8%89%BA%E5%B9%BF%E6%92%AD&cnrId=1016",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广西交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1017"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E8%A5%BF%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=1017",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "广西对外广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1018"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%B9%BF%E8%A5%BF%E5%AF%B9%E5%A4%96%E5%B9%BF%E6%92%AD&cnrId=1018",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "海南音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=694"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B5%B7%E5%8D%97%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=694",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "海南交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=695"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B5%B7%E5%8D%97%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=695",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "海南新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=698"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%B5%B7%E5%8D%97%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=698",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "重庆音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=276"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%87%8D%E5%BA%86%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=276",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "重庆文艺广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=277"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%87%8D%E5%BA%86%E6%96%87%E8%89%BA%E5%B9%BF%E6%92%AD&cnrId=277",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "重庆经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=278"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%87%8D%E5%BA%86%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=278",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "重庆新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=279"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%87%8D%E5%BA%86%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=279",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "重庆都市广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=280"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%87%8D%E5%BA%86%E9%83%BD%E5%B8%82%E5%B9%BF%E6%92%AD&cnrId=280",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "重庆交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=281"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%87%8D%E5%BA%86%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=281",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "四川新闻频率",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=470"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%9B%9B%E5%B7%9D%E6%96%B0%E9%97%BB%E9%A2%91%E7%8E%87&cnrId=470",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "四川交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=471"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%9B%9B%E5%B7%9D%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=471",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "四川民族频率",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=473"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%9B%9B%E5%B7%9D%E6%B0%91%E6%97%8F%E9%A2%91%E7%8E%87&cnrId=473",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "四川综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=474"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%9B%9B%E5%B7%9D%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=474",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "贵州综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=266"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%B4%B5%E5%B7%9E%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=266",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "贵州经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=267"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%B4%B5%E5%B7%9E%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=267",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "贵州音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=268"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%B4%B5%E5%B7%9E%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=268",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "贵州旅游广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=271"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%B4%B5%E5%B7%9E%E6%97%85%E6%B8%B8%E5%B9%BF%E6%92%AD&cnrId=271",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "贵州故事广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=272"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%B4%B5%E5%B7%9E%E6%95%85%E4%BA%8B%E5%B9%BF%E6%92%AD&cnrId=272",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "贵州都市广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1072"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%B4%B5%E5%B7%9E%E9%83%BD%E5%B8%82%E5%B9%BF%E6%92%AD&cnrId=1072",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "云南交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=701"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E4%BA%91%E5%8D%97%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=701",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "云南音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=702"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E4%BA%91%E5%8D%97%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=702",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "云南新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=703"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E4%BA%91%E5%8D%97%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=703",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "云南经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=704"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E4%BA%91%E5%8D%97%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=704",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "云南民族广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=706"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E4%BA%91%E5%8D%97%E6%B0%91%E6%97%8F%E5%B9%BF%E6%92%AD&cnrId=706",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "西藏藏语广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1035"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%A5%BF%E8%97%8F%E8%97%8F%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=1035",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "西藏汉语广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1036"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%A5%BF%E8%97%8F%E6%B1%89%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=1036",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "西藏对外交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1037"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%A5%BF%E8%97%8F%E5%AF%B9%E5%A4%96%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=1037",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "西藏藏语康巴方言",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1038"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%A5%BF%E8%97%8F%E8%97%8F%E8%AF%AD%E5%BA%B7%E5%B7%B4%E6%96%B9%E8%A8%80&cnrId=1038",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "西藏都市生活广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1039"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E8%A5%BF%E8%97%8F%E9%83%BD%E5%B8%82%E7%94%9F%E6%B4%BB%E5%B9%BF%E6%92%AD&cnrId=1039",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "陕西音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=528"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%99%95%E8%A5%BF%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=528",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "陕西交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=532"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%99%95%E8%A5%BF%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=532",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "陕西农村广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=533"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%99%95%E8%A5%BF%E5%86%9C%E6%9D%91%E5%B9%BF%E6%92%AD&cnrId=533",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "陕西青春广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=535"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%99%95%E8%A5%BF%E9%9D%92%E6%98%A5%E5%B9%BF%E6%92%AD&cnrId=535",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "陕西新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=988"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%99%95%E8%A5%BF%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=988",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "陕西经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=989"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%99%95%E8%A5%BF%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=989",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "甘肃新闻综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=225"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E7%94%98%E8%82%83%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=225",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "甘肃农村广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=227"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E7%94%98%E8%82%83%E5%86%9C%E6%9D%91%E5%B9%BF%E6%92%AD&cnrId=227",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "甘肃交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=228"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E7%94%98%E8%82%83%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=228",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "甘肃都市调频",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=229"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E7%94%98%E8%82%83%E9%83%BD%E5%B8%82%E8%B0%83%E9%A2%91&cnrId=229",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "甘肃青春调频",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=230"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E7%94%98%E8%82%83%E9%9D%92%E6%98%A5%E8%B0%83%E9%A2%91&cnrId=230",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "甘肃黄河之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1040"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E7%94%98%E8%82%83%E9%BB%84%E6%B2%B3%E4%B9%8B%E5%A3%B0&cnrId=1040",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "青海交通音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=689"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%9D%92%E6%B5%B7%E4%BA%A4%E9%80%9A%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=689",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "青海广播电视台经济广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=690"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%9D%92%E6%B5%B7%E5%B9%BF%E6%92%AD%E7%94%B5%E8%A7%86%E5%8F%B0%E7%BB%8F%E6%B5%8E%E5%B9%BF%E6%92%AD&cnrId=690",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "青海新闻综合广播 青海之声",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=691"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%9D%92%E6%B5%B7%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD%20%E9%9D%92%E6%B5%B7%E4%B9%8B%E5%A3%B0&cnrId=691",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "青海藏语广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=692"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E9%9D%92%E6%B5%B7%E8%97%8F%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=692",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "宁夏新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=310"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%AE%81%E5%A4%8F%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=310",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "宁夏音乐广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=987"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E5%AE%81%E5%A4%8F%E9%9F%B3%E4%B9%90%E5%B9%BF%E6%92%AD&cnrId=987",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "新疆新闻广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=498"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%96%B0%E7%96%86%E6%96%B0%E9%97%BB%E5%B9%BF%E6%92%AD&cnrId=498",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "新疆交通广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=500"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%96%B0%E7%96%86%E4%BA%A4%E9%80%9A%E5%B9%BF%E6%92%AD&cnrId=500",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "新疆私家车广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=502"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%96%B0%E7%96%86%E7%A7%81%E5%AE%B6%E8%BD%A6%E5%B9%BF%E6%92%AD&cnrId=502",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "新疆维语综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=505"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%96%B0%E7%96%86%E7%BB%B4%E8%AF%AD%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=505",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "新疆维吾尔语交通文艺广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=506"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%96%B0%E7%96%86%E7%BB%B4%E5%90%BE%E5%B0%94%E8%AF%AD%E4%BA%A4%E9%80%9A%E6%96%87%E8%89%BA%E5%B9%BF%E6%92%AD&cnrId=506",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "新疆蒙语广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=507"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%96%B0%E7%96%86%E8%92%99%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=507",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "新疆哈语广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=508"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%96%B0%E7%96%86%E5%93%88%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=508",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "新疆柯尔克孜语广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=509"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%96%B0%E7%96%86%E6%9F%AF%E5%B0%94%E5%85%8B%E5%AD%9C%E8%AF%AD%E5%B9%BF%E6%92%AD&cnrId=509",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "新疆兵团综合广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=512"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%96%B0%E7%96%86%E5%85%B5%E5%9B%A2%E7%BB%BC%E5%90%88%E5%B9%BF%E6%92%AD&cnrId=512",
+          "type": "stream"
+        }
+      ]
+    },
+    {
+      "name": "新疆绿色广播",
+      "routes": [
+        {
+          "name": "央广网",
+          "url": "https://apicnrapp.cnr.cn/html/play.html?channelId=1033"
+        },
+        {
+          "name": "音频流解析",
+          "url": "https://ytmsout.radio.cn/web/appBroadcast/list?categoryId=0&provinceCode=0&channelId=&channelName=%E6%96%B0%E7%96%86%E7%BB%BF%E8%89%B2%E5%B9%BF%E6%92%AD&cnrId=1033",
+          "type": "stream"
+        }
+      ]
+    }
+  ]
+}

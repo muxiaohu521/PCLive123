@@ -2,7 +2,10 @@
   <div class="dlna-panel">
     <div class="dlna-header">
       <h3 class="dlna-title">📡 投屏</h3>
-      <button class="dlna-close" @click="$emit('close')">✕</button>
+      <div class="dlna-header-actions">
+        <button class="dlna-minimize" @click="minimize" title="最小化到左上角状态栏">&#x2500;</button>
+        <button class="dlna-close" @click="$emit('close')">✕</button>
+      </div>
     </div>
 
     <div class="dlna-toolbar">
@@ -75,6 +78,14 @@
           <option value="480p">480p</option>
           <option value="360p">360p</option>
         </select>
+      </div>
+      <div class="dlna-manual-row">
+        <span class="dlna-manual-label">投屏模式：</span>
+        <el-radio-group v-model="castMode" size="small" class="dlna-mode-group">
+          <el-radio value="mirror">主程序镜像</el-radio>
+          <el-radio value="direct">独立拉流</el-radio>
+        </el-radio-group>
+        <span class="dlna-manual-hint">{{ castMode === 'mirror' ? '画面与主程序同步' : '旧逻辑：独立拉流转码' }}</span>
       </div>
     </div>
 
@@ -187,6 +198,11 @@
       <span class="dlna-log-latest" v-if="!showLogs && logs.length > 0">{{ logs[logs.length - 1].msg }}</span>
     </div>
     <div v-if="showLogs" class="dlna-log-panel">
+      <div class="dlna-log-toolbar">
+        <button class="dlna-log-btn" @click="copyLogs">复制日志</button>
+        <button class="dlna-log-btn" @click="clearLogs">清空</button>
+        <button class="dlna-log-btn" @click="openLogFile">打开日志文件</button>
+      </div>
       <div
         v-for="(entry, i) in logs"
         :key="i"
@@ -204,6 +220,9 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useAppStore } from '@/store'
+import { useCastShell } from '@/tools/cast/useCastShell'
+import { useToolShell } from '@/tools/shared/useToolShell'
+import { useCastMirror } from '@/composables/useCastMirror'
 
 const props = defineProps<{
   currentUrl: string
@@ -215,20 +234,53 @@ defineEmits<{
 }>()
 
 const store = useAppStore()
+const { castSession, castMinimizedAt, registerCastStopHook } = useCastShell()
+const { showBar } = useToolShell()
+const { startCastMirror, stopCastMirror, onCastMirrorFailure } = useCastMirror()
 
 // --- 日志 ---
 const logs = ref<{ level: string; msg: string; time: string; data?: any }[]>([])
 const showLogs = ref(false)
 let _unsubLog = (() => {})
+let _unsubCastStop: (() => void) | null = null
+let _unsubCastMirrorFail: (() => void) | null = null
+// 镜像推流异常自动重连计数 + 存活窗口计时器：
+// 连续失败达到上限即停止重连；重连成功后稳定一段时间才重置计数，避免持续故障下无限重连。
+let mirrorRetryCount = 0
+let mirrorRetryResetTimer: ReturnType<typeof setTimeout> | null = null
+const MIRROR_RETRY_MAX = 3
+
+function copyLogs() {
+  const text = logs.value.map((e) => `[${e.time}] [${e.level}] ${e.msg}`).join('\n')
+  const fallback = () => {
+    const ta = document.createElement('textarea')
+    ta.value = text
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    try { document.execCommand('copy') } catch (_) {}
+    document.body.removeChild(ta)
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(fallback)
+  } else {
+    fallback()
+  }
+}
+
+function clearLogs() {
+  logs.value = []
+}
+
+function openLogFile() {
+  try { window.electronAPI?.tlv1OpenLogFile() } catch (_) {}
+}
 
 // --- TVLive 状态 ---
 const tvliveDevices = ref<TlvDevice[]>([])
 const activeTlvIndex = ref<number | null>(null)
 let activeTlvSessionId: string | null = null
-let seekSyncTimer: ReturnType<typeof setInterval> | null = null
-let seekLastPos = 0
-let seekLastTime = 0
-let seekRestartPending = false
 const castingTvlive = ref(false)
 const scanningTvlive = ref(false)
 const scanExpanded = ref(false)
@@ -249,8 +301,19 @@ const connectingManual = ref(false)
 const localIps = ref<string[]>([])
 const autoAdbPath = ref('')
 const manualAdbPath = ref('')
-const castFormat = ref<'auto' | 'hls' | 'mpegts'>('auto')
-const castQuality = ref<'original' | '1080p' | '720p' | '480p' | '360p'>('original')
+// 投屏画质/格式参数统一存储在 store，工具箱「投屏」页与投屏面板共享同一份配置
+const castFormat = computed({
+  get: () => store.castFormat,
+  set: (v: 'auto' | 'hls' | 'mpegts') => { store.castFormat = v },
+})
+const castQuality = computed({
+  get: () => store.castQuality,
+  set: (v: 'original' | '1080p' | '720p' | '480p' | '360p') => { store.castQuality = v },
+})
+const castMode = computed({
+  get: () => store.castMode,
+  set: (v: 'mirror' | 'direct') => { store.castMode = v },
+})
 
 const adbPathDisplay = computed(() => {
   if (manualAdbPath.value) return manualAdbPath.value
@@ -261,6 +324,63 @@ const adbPathDisplay = computed(() => {
 const adbPath = computed(() => manualAdbPath.value || autoAdbPath.value)
 const adbIsOverride = computed(() => !!manualAdbPath.value)
 
+// ==================== 最小化 / 状态栏协作 ====================
+
+function minimize() {
+  castMinimizedAt.value = Date.now()
+  store.showDlna = false
+  showBar.value = true
+}
+
+// 将当前投屏状态同步到共享外壳（供左上角最小化状态栏展示/停止）
+function syncCastSession() {
+  const prev = castSession.value
+  const tlvIdx = activeTlvIndex.value
+  const dlnaIdx = activeDlnaIndex.value
+  const tlvDevice = tlvIdx !== null ? tvliveDevices.value[tlvIdx] : null
+  const dlnaDevice = dlnaIdx !== null ? dlnaDevices.value[dlnaIdx] : null
+
+  if (tlvDevice) {
+    castSession.value = {
+      kind: 'tvlive',
+      deviceName: tlvDevice.deviceName || 'TVLive设备',
+      host: tlvDevice.displayHost || tlvDevice.host || '',
+      format: castFormat.value,
+      quality: castQuality.value,
+      startedAt: prev && prev.kind === 'tvlive' ? prev.startedAt : Date.now(),
+    }
+  } else if (dlnaDevice) {
+    castSession.value = {
+      kind: 'dlna',
+      deviceName: dlnaDevice.friendlyName || 'DLNA设备',
+      host: dlnaDevice.host || '',
+      format: 'dlna',
+      quality: '原画',
+      startedAt: prev && prev.kind === 'dlna' ? prev.startedAt : Date.now(),
+    }
+  } else {
+    castSession.value = null
+    castMinimizedAt.value = 0
+  }
+}
+
+// 投屏开始/停止 → 同步状态栏
+watch([activeTlvIndex, activeDlnaIndex], () => {
+  syncCastSession()
+})
+
+// 重新打开投屏面板即退出最小化状态；面板隐藏但仍在投屏时，在左上角状态栏显示入口。
+// 仅在打开面板时才读取本机IP、下发永久 ADB 路径，避免应用启动阶段触发投屏模块。
+watch(() => store.showDlna, (v) => {
+  if (v) {
+    castMinimizedAt.value = 0
+    void getLocalIps()
+    void store.initCastSettings()
+  } else if (castSession.value) {
+    showBar.value = true
+  }
+})
+
 async function getLocalIps() {
   if (!window.electronAPI) return
   try {
@@ -270,7 +390,6 @@ async function getLocalIps() {
     }
   } catch { /* 获取本机IP失败不影响主要功能 */ }
 }
-getLocalIps()
 
 async function selectAdb() {
   if (!window.electronAPI) return
@@ -307,106 +426,47 @@ onMounted(() => {
       if (logs.value.length > 200) logs.value.shift()
     })
   }
+  _unsubCastStop = registerCastStopHook(() => {
+    if (activeTlvIndex.value !== null) void tlvStop()
+    else if (activeDlnaIndex.value !== null) void dlnaStop()
+  })
+  _unsubCastMirrorFail = onCastMirrorFailure((reason) => {
+    void handleMirrorFailure(reason)
+  })
 })
 
 onBeforeUnmount(() => {
   if (_unsubLog) _unsubLog()
-  if (seekSyncTimer) { clearInterval(seekSyncTimer); seekSyncTimer = null }
+  if (_unsubCastStop) _unsubCastStop()
+  if (_unsubCastMirrorFail) _unsubCastMirrorFail()
+  if (mirrorRetryResetTimer) { clearTimeout(mirrorRetryResetTimer); mirrorRetryResetTimer = null }
 })
 
 // ==================== PC → TV 镜像同步 ====================
 
-let _lastCastUrl = ''
-let _pauseSyncing = false
+// 当前投屏会话实际使用的模式（mirror/direct）。
+// 独立于 castMode（面板选择项），避免用户在投屏中切换模式但未重新投屏时误判。
+// 仅用于镜像推流异常兜底：只有 mirror 会话需要自动重连。
+let currentCastMode: 'mirror' | 'direct' | null = null
 
-// 频道切换同步：PC 换了频道 → TV 跟着切
-watch(() => props.currentUrl, async (newUrl, oldUrl) => {
-  if (!window.electronAPI || !newUrl || newUrl === oldUrl || newUrl === _lastCastUrl) return
-  if (activeTlvIndex.value === null) return
+// 频道/线路切换同步：仅镜像模式（录屏）需要跟随主程序切换画面。
+// 独立拉流模式（下载）锁定投屏瞬间的同一直链，不跟随主程序切频道/线路。
+//
+// 镜像模式采用「离屏画布视频轨 + castDest 音轨」的恒定 ID 推流：MediaRecorder 建一次、
+// 全程不重建，切频道/线路时画布持续绘制主窗口最新画面、音轨持续跟随最新播放内容，
+// 电视端流地址不变、轨道不断，因此无需任何 stop/start 重投，也从根本上避免「先销毁旧会话
+// 导致电视端瞬间失去轨道而崩溃」的问题。
+//
+// 坏源/加载慢容错也由同一机制天然覆盖：切到坏源时主窗口 <video> 无有效帧，画布不再重绘、
+// 保留上一正常帧（静止画最后一帧），音轨分支随 elementSrc 无数据而静音；待正常源就绪、
+// 主窗口恢复播放后，画布与音轨自动续播，全程无需下发任何额外指令。
 
-  _lastCastUrl = newUrl
-  const deviceIdx = activeTlvIndex.value
-
-  if (seekSyncTimer) { clearInterval(seekSyncTimer); seekSyncTimer = null }
-
-  try {
-    await window.electronAPI.tlv1Stop(deviceIdx, activeTlvSessionId)
-  } catch (_) {}
-
-  castingTvlive.value = true
-  try {
-    const result = await window.electronAPI.tlv1Cast(deviceIdx, newUrl, {
-      format: castFormat.value,
-      quality: castQuality.value,
-      position: props.currentTime,
-    })
-    if (result.success) {
-      activeTlvIndex.value = deviceIdx
-      activeTlvSessionId = result.sessionId || null
-      seekLastPos = Math.round(props.currentTime)
-      seekLastTime = 0
-      seekRestartPending = false
-      startSeekSyncTimer()
-    }
-  } catch (e: any) {
-    error.value = '频道切换失败: ' + (e.message || '')
-  } finally {
-    castingTvlive.value = false
-  }
-})
-
-function startSeekSyncTimer() {
-  if (seekSyncTimer) clearInterval(seekSyncTimer)
-  seekSyncTimer = setInterval(() => {
-    if (!window.electronAPI || activeTlvIndex.value === null || !activeTlvSessionId || seekRestartPending) return
-
-    const now = Date.now() / 1000
-    const currentPos = Math.round(props.currentTime)
-
-    if (seekLastTime > 0) {
-      const dt = now - seekLastTime
-      const dp = currentPos - seekLastPos
-      if (Math.abs(dp) > dt * 2 || dp < -1) {
-        seekRestartPending = true
-        window.electronAPI.tlv1Seek(activeTlvIndex.value!, currentPos, activeTlvSessionId).finally(() => {
-          seekRestartPending = false
-        })
-      }
-    }
-
-    seekLastPos = currentPos
-    seekLastTime = now
-  }, 2000)
-}
-
-// 暂停/播放同步：PC 暂停/播放 → TV 跟着暂停/播放
-watch(() => store.videoPaused, async (paused) => {
-  if (!window.electronAPI || activeTlvIndex.value === null || !activeTlvSessionId) return
-  if (_pauseSyncing) return
-
-  _pauseSyncing = true
-  try {
-    if (paused) {
-      await window.electronAPI.tlv1Pause(activeTlvIndex.value, activeTlvSessionId, props.currentTime)
-      if (seekSyncTimer) { clearInterval(seekSyncTimer); seekSyncTimer = null }
-    } else {
-      const result = await window.electronAPI.tlv1Resume(activeTlvIndex.value, activeTlvSessionId)
-      if (result.success) {
-        activeTlvSessionId = result.sessionId || activeTlvSessionId
-        seekLastPos = Math.round(props.currentTime)
-        seekLastTime = 0
-        seekRestartPending = false
-        startSeekSyncTimer()
-      } else {
-        error.value = '恢复播放失败: ' + (result.error || '')
-      }
-    }
-  } catch (e: any) {
-    error.value = '暂停/恢复失败: ' + (e.message || '')
-  } finally {
-    _pauseSyncing = false
-  }
-})
+// 两种投屏模式的同步语义（与录屏/下载一一对应）：
+// - mirror（主程序镜像）＝录屏：把主窗口 <video> 画面绘制到离屏画布、叠加 castDest 音轨分支
+//   编码为 WebM 推流，主程序暂停/跳转/切频道时画面与声音天然跟随，无需任何暂停/seek/重投指令。
+// - direct（独立拉流）＝下载：FFmpeg 独立拉取同一直链播放，只播放同一视频流，
+//   不与主程序做暂停/跳转同步，也不跟随主程序切频道/线路。
+// 因此这里不维护暂停/seek 同步逻辑，也不在独立拉流模式下跟随切频道/线路。
 
 async function scanAll() {
   error.value = ''
@@ -499,24 +559,7 @@ async function castToTVLive(idx: number) {
   castingTvlive.value = true
   error.value = ''
   try {
-    const result = await window.electronAPI.tlv1Cast(idx, props.currentUrl, {
-      format: castFormat.value,
-      quality: castQuality.value,
-      position: props.currentTime,
-    })
-    if (result.success) {
-      activeTlvIndex.value = idx
-      activeDlnaIndex.value = null
-      activeTlvSessionId = result.sessionId || null
-      _lastCastUrl = props.currentUrl
-
-      seekLastPos = Math.round(props.currentTime)
-      seekLastTime = 0
-      seekRestartPending = false
-      startSeekSyncTimer()
-    } else {
-      error.value = result.error || '投屏失败'
-    }
+    await startCastTo(idx, props.currentUrl, castMode.value)
   } catch (e: any) {
     error.value = e.message || '投屏出错'
   } finally {
@@ -524,13 +567,98 @@ async function castToTVLive(idx: number) {
   }
 }
 
+// 建立一次 TVLive 投屏会话：
+// - mirror（主程序镜像）：先下发投屏让主进程 FFmpeg stdin 就绪，再启动镜像推流喂入画面。
+//   推流 WebM 内含画布视频轨 + castDest 音轨，主进程 FFmpeg 恒转码为 H.264 + AAC 随流携带，
+//   音画同管道、天然同步；主程序暂停/跳转/切频道时画面与声音均自动跟随，无需任何重建。
+// - direct（独立拉流）：旧逻辑，FFmpeg 从 URL 独立拉流转码，音轨随流携带。
+async function startCastTo(idx: number, url: string, mode: 'mirror' | 'direct'): Promise<boolean> {
+  if (!window.electronAPI) return false
+  const result = await window.electronAPI.tlv1Cast(idx, url, {
+    format: castFormat.value,
+    quality: castQuality.value,
+    position: props.currentTime,
+    headers: { ...(store.currentHeaders || {}) },
+    inputFormat: store.currentFormat,
+    mode,
+  })
+  if (!result.success) {
+    error.value = result.error || '投屏失败'
+    return false
+  }
+  activeTlvIndex.value = idx
+  activeDlnaIndex.value = null
+  activeTlvSessionId = result.sessionId || null
+  currentCastMode = mode
+
+  if (mode === 'mirror') {
+    const started = await startCastMirror()
+    if (!started) {
+      // 镜像推流启动失败（外部播放器/网页版无法取视频流）：清理会话并提示
+      await tlvStop()
+      error.value = '当前播放模式无法镜像投屏，请改用「独立拉流」模式'
+      return false
+    }
+    // 推流建立成功：进入存活窗口，稳定期内无再次失败才清零重连计数
+    armMirrorRetryReset()
+  }
+  return true
+}
+
+// 镜像推流成功后的「存活窗口」：稳定超过 30 秒才把重连计数清零，
+// 避免持续故障时「成功瞬间又失败」导致无限重连循环。
+function armMirrorRetryReset() {
+  if (mirrorRetryResetTimer) clearTimeout(mirrorRetryResetTimer)
+  mirrorRetryResetTimer = setTimeout(() => {
+    mirrorRetryResetTimer = null
+    mirrorRetryCount = 0
+  }, 30000)
+}
+
+// 镜像推流异常中断兜底：清理当前会话，并按上限自动重连；超限则停止并提示用户手动重投。
+async function handleMirrorFailure(reason: string) {
+  if (activeTlvIndex.value === null || currentCastMode !== 'mirror') return
+  const deviceIdx = activeTlvIndex.value
+  const url = props.currentUrl
+
+  // 本次推流已失败，清除存活窗口计时器（重连计数不得被清零）
+  if (mirrorRetryResetTimer) { clearTimeout(mirrorRetryResetTimer); mirrorRetryResetTimer = null }
+
+  // 清理当前会话（tlvStop 内含 stopCastMirror + tlv1Stop，幂等）
+  await tlvStop()
+
+  if (mirrorRetryCount >= MIRROR_RETRY_MAX) {
+    mirrorRetryCount = 0
+    error.value = `镜像推流中断（${reason}），自动重连已达上限，请手动重新投屏`
+    return
+  }
+
+  mirrorRetryCount++
+  error.value = `镜像推流中断（${reason}），正在自动重连 (${mirrorRetryCount}/${MIRROR_RETRY_MAX})...`
+
+  // 稍作延迟再重连，避免立刻撞上同一故障
+  setTimeout(async () => {
+    if (!url || !window.electronAPI) return
+    castingTvlive.value = true
+    try {
+      await startCastTo(deviceIdx, url, 'mirror')
+    } catch (e: any) {
+      error.value = '自动重连失败: ' + (e.message || '')
+    } finally {
+      castingTvlive.value = false
+    }
+  }, 1000)
+}
+
 async function tlvStop() {
   if (activeTlvIndex.value === null || !window.electronAPI) return
-  if (seekSyncTimer) { clearInterval(seekSyncTimer); seekSyncTimer = null }
+  // 先停镜像推流（renderer 侧 MediaRecorder + 主进程 stdin 结束），再杀 FFmpeg 会话
+  await stopCastMirror()
   try {
     await window.electronAPI.tlv1Stop(activeTlvIndex.value, activeTlvSessionId)
     activeTlvIndex.value = null
     activeTlvSessionId = null
+    currentCastMode = null
   } catch (e: any) {
     error.value = e.message || '停止失败'
   }
@@ -640,6 +768,14 @@ async function onVolumeChange(e: Event) {
 }
 
 .dlna-title { font-size: 16px; font-weight: 600; color: #e0e0e0; margin: 0; }
+
+.dlna-header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+.dlna-minimize {
+  background: none; border: none; color: #888; font-size: 16px; cursor: pointer; padding: 4px 8px; border-radius: 4px;
+  line-height: 1;
+}
+.dlna-minimize:hover { color: #fff; background: rgba(255,255,255,0.1); }
 
 .dlna-close {
   background: none; border: none; color: #888; font-size: 18px; cursor: pointer; padding: 4px 8px; border-radius: 4px;
@@ -809,6 +945,17 @@ async function onVolumeChange(e: Event) {
   font-family: 'Consolas', 'Courier New', monospace; font-size: 11px; flex-shrink: 0;
 }
 
+.dlna-log-toolbar {
+  display: flex; gap: 6px; padding: 4px 8px; border-bottom: 1px solid #1a1a35;
+  position: sticky; top: 0; background: #080818; z-index: 1;
+}
+.dlna-log-btn {
+  background: #16162e; color: #9aa; border: 1px solid #2a2a4a; border-radius: 4px;
+  padding: 2px 10px; font-size: 11px; cursor: pointer;
+}
+.dlna-log-btn:hover { color: #fff; border-color: #60a5fa; }
+
+
 .dlna-log-entry {
   padding: 2px 18px; white-space: nowrap; border-bottom: 1px solid #0d0d20;
 }
@@ -817,12 +964,12 @@ async function onVolumeChange(e: Event) {
 .dlna-log-level { margin-right: 6px; width: 32px; display: inline-block; text-align: center; font-weight: 600; }
 
 .dlna-log-info  .dlna-log-level { color: #60a5fa; }
-.dlna-log-debg  .dlna-log-level { color: #666; }
+.dlna-log-debug .dlna-log-level { color: #666; }
 .dlna-log-warn  .dlna-log-level { color: #fbbf24; }
-.dlna-log-erro  .dlna-log-level { color: #f87171; }
+.dlna-log-error .dlna-log-level { color: #f87171; }
 .dlna-log-info  .dlna-log-msg   { color: #c0c0d0; }
-.dlna-log-debg  .dlna-log-msg   { color: #555; }
+.dlna-log-debug .dlna-log-msg   { color: #555; }
 .dlna-log-warn  .dlna-log-msg   { color: #fbbf24; }
-.dlna-log-erro  .dlna-log-msg   { color: #f87171; }
+.dlna-log-error .dlna-log-msg   { color: #f87171; }
 
 </style>

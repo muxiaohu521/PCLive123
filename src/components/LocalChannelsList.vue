@@ -17,12 +17,13 @@
       <el-button size="small" type="success" :loading="syncing" @click="onSyncToTV">同步到TV</el-button>
     </div>
 
-    <div class="panel-body">
+    <div class="panel-body" ref="bodyRef">
       <div
         v-for="(ch, idx) in store.localChannelsData.lives"
         :key="idx"
         class="channel-item"
         :class="{ active: idx === store.activeLocalLiveChannelIndex }"
+        :ref="(el) => setChannelRef(el as HTMLElement | null, idx === store.activeLocalLiveChannelIndex)"
         @click="onSelectChannel(idx)"
       >
         <span class="ch-name">{{ ch.name }}</span>
@@ -109,7 +110,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed } from 'vue'
+import { ref, reactive, computed, watch, nextTick } from 'vue'
 import { Edit, Delete, Plus, Close } from '@element-plus/icons-vue'
 import { ElMessage } from 'element-plus'
 import { useAppStore } from '@/store'
@@ -119,6 +120,40 @@ defineEmits<{
 }>()
 
 const store = useAppStore()
+
+// 选中项自动滚动同步：自动切换频道后，让选中项始终可见
+const bodyRef = ref<HTMLElement | null>(null)
+const currentChannelEl = ref<HTMLElement | null>(null)
+
+function setChannelRef(el: HTMLElement | null, isActive: boolean) {
+  if (isActive && el) {
+    currentChannelEl.value = el
+  }
+}
+
+function scrollChannelIntoView(el: HTMLElement) {
+  const container = bodyRef.value
+  if (!container) return
+  const ctRect = container.getBoundingClientRect()
+  const elRect = el.getBoundingClientRect()
+  const targetTop = container.scrollTop + elRect.top - ctRect.top - ctRect.height / 2 + elRect.height / 2
+  container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' })
+}
+
+watch(() => store.activeLocalLiveChannelIndex, () => {
+  nextTick(() => {
+    if (currentChannelEl.value) scrollChannelIntoView(currentChannelEl.value)
+  })
+})
+
+watch(() => store.showLocalChannelsList, (show) => {
+  if (show) {
+    nextTick(() => {
+      if (currentChannelEl.value) scrollChannelIntoView(currentChannelEl.value)
+    })
+  }
+})
+
 const showChannelDialog = ref(false)
 const editingChannelIdx = ref(-1)
 const channelForm = reactive({ name: '', urlLines: [''] as string[] })

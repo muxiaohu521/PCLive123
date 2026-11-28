@@ -2,7 +2,7 @@
   <div class="title-bar" @dblclick="onMaximize">
     <div class="title-bar-left">
       <span class="app-logo">PCLive</span>
-      <span class="app-version">v1.2.0</span>
+      <span class="app-version">v1.5.0</span>
     </div>
     <div class="title-bar-center">
       <template v-if="store.activePlayMode === 'channel'">
@@ -35,9 +35,14 @@
           <span class="marquee-inner">{{ isLongText(snifferTitle) ? marqueeContent(snifferTitle) : snifferTitle }}</span>
         </span>
       </template>
-      <template v-else-if="store.activePlayMode === 'sniffer'">
-        <span class="mode-label">URL 嗅探</span>
+      <template v-else-if="store.radioWebviewUrl || (store.radioIsStreamMode && store.radioCurrentChannel)">
+        <span class="mode-label">官网广播源</span>
         <span class="separator">|</span>
+        <span class="channel-label marquee-wrap" :class="{ active: isLongText(radioTitle) }">
+          <span class="marquee-inner">{{ isLongText(radioTitle) ? marqueeContent(radioTitle) : radioTitle }}</span>
+        </span>
+      </template>
+      <template v-else-if="store.activePlayMode === 'sniffer'">
         <span class="channel-label marquee-wrap" :class="{ active: isLongText(snifferTitle) }">
           <span class="marquee-inner">{{ isLongText(snifferTitle) ? marqueeContent(snifferTitle) : snifferTitle }}</span>
         </span>
@@ -99,6 +104,14 @@
       />
       <el-button
         link
+        :icon="Microphone"
+        title="官网广播源"
+        @click="toggleRadioPanel"
+        class="title-btn radio-btn"
+        :class="{ active: store.showRadioPanel }"
+      />
+      <el-button
+        link
         :icon="Switch"
         title="直播源管理 (Ctrl+Shift+S)"
         @click="toggleSourceManager"
@@ -131,7 +144,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useAppStore } from '@/store'
-import { Switch, List, Refresh, VideoCamera, Monitor, Link } from '@element-plus/icons-vue'
+import { Switch, List, Refresh, VideoCamera, Monitor, Link, Microphone } from '@element-plus/icons-vue'
 
 const store = useAppStore()
 
@@ -169,11 +182,15 @@ const localVideoCountText = computed(() => {
 })
 
 const snifferTitle = computed(() => {
-  return store.externalPlayInfo?.title || '嗅探中'
+  return store.externalPlayInfo?.title || '解析中'
 })
 
 const yspTitle = computed(() => {
   return store.yspWebviewTitle || '官网直播源'
+})
+
+const radioTitle = computed(() => {
+  return store.radioWebviewTitle || store.radioCurrentChannel?.name || '官网广播源'
 })
 
 function toggleLocalVideoList() {
@@ -184,6 +201,7 @@ function toggleLocalVideoList() {
     store.showLivesPanel = false
     store.showLocalChannelsList = false
     store.showYspPanel = false
+    store.showRadioPanel = false
   }
 }
 
@@ -195,6 +213,7 @@ function toggleLocalChannelsList() {
     store.showLivesPanel = false
     store.showLocalVideoList = false
     store.showYspPanel = false
+    store.showRadioPanel = false
   }
 }
 
@@ -206,6 +225,19 @@ function toggleYspPanel() {
     store.showLivesPanel = false
     store.showLocalVideoList = false
     store.showLocalChannelsList = false
+    store.showRadioPanel = false
+  }
+}
+
+function toggleRadioPanel() {
+  store.showRadioPanel = !store.showRadioPanel
+  if (store.showRadioPanel) {
+    store.showChannelList = false
+    store.showSourceManager = false
+    store.showLivesPanel = false
+    store.showLocalVideoList = false
+    store.showLocalChannelsList = false
+    store.showYspPanel = false
   }
 }
 
@@ -217,6 +249,7 @@ function toggleSourceManager() {
     store.showLocalVideoList = false
     store.showLocalChannelsList = false
     store.showYspPanel = false
+    store.showRadioPanel = false
   }
 }
 
@@ -228,6 +261,7 @@ function toggleChannelList() {
     store.showLocalVideoList = false
     store.showLocalChannelsList = false
     store.showYspPanel = false
+    store.showRadioPanel = false
   }
 }
 

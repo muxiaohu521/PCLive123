@@ -28,6 +28,7 @@
           class="subline-tab"
           :class="{ active: activeSubLine === si, current: subLineHasCurrent(sl) }"
           @click="selectSubLine(si)"
+          @contextmenu.prevent="onSubLineContextMenu($event, sl)"
         >
           <span class="sl-name">{{ sl.name }}</span>
           <span class="sl-count">{{ sl.totalChannels }}</span>
@@ -41,6 +42,7 @@
           class="group-tab"
           :class="{ active: activeCategory === gi, current: categoryHasCurrent(cg) }"
           @click="selectCategory(gi)"
+          @contextmenu.prevent="onCategoryContextMenu($event, cg)"
         >
           <span class="tab-name">{{ cg.groupName }}</span>
           <span class="tab-count">{{ cg.liveChannels.length }}</span>
@@ -55,7 +57,7 @@
         class="channel-item"
         :class="{ active: channel === store.currentChannel }"
         :ref="(el) => setChannelRef(el as HTMLElement, channel === store.currentChannel)"
-        @click="$emit('select', channel)"
+        @click="onChannelClick(channel)"
         @contextmenu.prevent="onContextMenu($event, channel)"
       >
         <span class="ch-num">{{ channel.channelNum }}</span>
@@ -74,7 +76,7 @@
     <div class="panel-footer">
       <div class="footer-row">
         <span class="shortcut">↑↓ 切换频道</span>
-        <span class="shortcut">Tab 关闭</span>
+        <span class="shortcut">Esc 关闭</span>
       </div>
     </div>
 
@@ -134,16 +136,49 @@
         </div>
       </div>
     </Teleport>
+
+    <!-- Tab 右键菜单 -->
+    <Teleport to="body">
+      <div
+        v-if="tabContextMenu.visible"
+        class="context-menu-overlay"
+        @click="closeTabContextMenu"
+        @contextmenu.prevent="closeTabContextMenu"
+      >
+        <div
+          class="context-menu tab-context-menu"
+          :style="{ left: tabContextMenu.x + 'px', top: tabContextMenu.y + 'px' }"
+          tabindex="-1"
+          @click.stop
+        >
+          <div class="ctx-menu-header">
+            <span class="ctx-menu-title">
+              {{ tabContextMenu.type === 'subline' ? tabContextMenu.subLine?.name || '默认' : tabContextMenu.group?.groupName }}
+            </span>
+          </div>
+          <div class="ctx-menu-divider"></div>
+          <div class="ctx-menu-item" @click="copyTabName">
+            <span>复制名称</span>
+          </div>
+          <div class="ctx-menu-item" @click="copyTabUrls">
+            <span>复制URL</span>
+          </div>
+          <div class="ctx-menu-item ctx-menu-item-primary" @click="copyTabNameAndUrls">
+            <span>复制名称+URL</span>
+          </div>
+        </div>
+      </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, nextTick, reactive } from 'vue'
+import { ref, computed, watch, nextTick, reactive, onMounted, onUnmounted } from 'vue'
 import { useAppStore } from '@/store'
 import type { LiveChannelItem, LiveChannelGroup } from '@/models/LiveChannelItem'
 import { getChannelUrl } from '@/models/LiveChannelItem'
 
-defineEmits<{
+const emit = defineEmits<{
   select: [channel: LiveChannelItem]
   close: []
 }>()
@@ -156,6 +191,8 @@ const activeSubLine = ref(0)
 const activeCategory = ref(0)
 const currentChannelEl = ref<HTMLElement | null>(null)
 const contextMenuRef = ref<HTMLElement | null>(null)
+// 标记「用户主动点击频道项」：此时应跳过自动滚动，避免列表被强行回正/居中导致误触其它频道
+let pendingUserChannelClick = false
 
 const contextMenu = reactive({
   visible: false,
@@ -163,6 +200,22 @@ const contextMenu = reactive({
   y: 0,
   channel: null as LiveChannelItem | null
 })
+
+const tabContextMenu = reactive({
+  visible: false,
+  x: 0,
+  y: 0,
+  type: 'subline' as 'subline' | 'category',
+  subLine: null as SubLineGroup | null,
+  group: null as LiveChannelGroup | null,
+})
+
+function onChannelClick(channel: LiveChannelItem) {
+  if (channel !== store.currentChannel) {
+    pendingUserChannelClick = true
+  }
+  emit('select', channel)
+}
 
 function onContextMenu(e: MouseEvent, channel: LiveChannelItem) {
   contextMenu.channel = channel
@@ -188,6 +241,98 @@ function onContextMenu(e: MouseEvent, channel: LiveChannelItem) {
 function closeContextMenu() {
   contextMenu.visible = false
 }
+
+function closeTabContextMenu() {
+  tabContextMenu.visible = false
+  tabContextMenu.subLine = null
+  tabContextMenu.group = null
+}
+
+function onSubLineContextMenu(e: MouseEvent, sl: SubLineGroup) {
+  if (e.button !== 2) return
+  tabContextMenu.type = 'subline'
+  tabContextMenu.subLine = sl
+  tabContextMenu.group = null
+  const menuWidth = 220
+  const menuHeight = 130
+  let x = e.clientX
+  let y = e.clientY
+  if (x + menuWidth > window.innerWidth) x = window.innerWidth - menuWidth - 8
+  if (y + menuHeight > window.innerHeight) y = window.innerHeight - menuHeight - 8
+  tabContextMenu.x = x
+  tabContextMenu.y = y
+  tabContextMenu.visible = true
+}
+
+function onCategoryContextMenu(e: MouseEvent, cg: LiveChannelGroup) {
+  if (e.button !== 2) return
+  tabContextMenu.type = 'category'
+  tabContextMenu.subLine = null
+  tabContextMenu.group = cg
+  const menuWidth = 220
+  const menuHeight = 130
+  let x = e.clientX
+  let y = e.clientY
+  if (x + menuWidth > window.innerWidth) x = window.innerWidth - menuWidth - 8
+  if (y + menuHeight > window.innerHeight) y = window.innerHeight - menuHeight - 8
+  tabContextMenu.x = x
+  tabContextMenu.y = y
+  tabContextMenu.visible = true
+}
+
+function collectTabUrls(): string[] {
+  const channels: LiveChannelItem[] = []
+  if (tabContextMenu.type === 'subline' && tabContextMenu.subLine) {
+    for (const g of tabContextMenu.subLine.groups) {
+      channels.push(...g.liveChannels)
+    }
+  } else if (tabContextMenu.type === 'category' && tabContextMenu.group) {
+    channels.push(...tabContextMenu.group.liveChannels)
+  }
+  return channels.map(ch => getChannelUrl(ch)).filter(Boolean)
+}
+
+function copyTabName() {
+  let name = ''
+  if (tabContextMenu.type === 'subline' && tabContextMenu.subLine) {
+    name = tabContextMenu.subLine.name || '默认'
+  } else if (tabContextMenu.type === 'category' && tabContextMenu.group) {
+    name = tabContextMenu.group.groupName
+  }
+  if (name) copyText(name)
+  closeTabContextMenu()
+}
+
+function copyTabUrls() {
+  const urls = collectTabUrls()
+  if (urls.length) copyText(urls.join('\n'))
+  else copyText('')
+  closeTabContextMenu()
+}
+
+function copyTabNameAndUrls() {
+  let name = ''
+  if (tabContextMenu.type === 'subline' && tabContextMenu.subLine) {
+    name = tabContextMenu.subLine.name || '默认'
+  } else if (tabContextMenu.type === 'category' && tabContextMenu.group) {
+    name = tabContextMenu.group.groupName
+  }
+  const urls = collectTabUrls()
+  copyText(name + '\n' + urls.join('\n'))
+  closeTabContextMenu()
+}
+
+function onGlobalClick() {
+  if (tabContextMenu.visible) tabContextMenu.visible = false
+}
+
+onMounted(() => {
+  document.addEventListener('click', onGlobalClick)
+})
+
+onUnmounted(() => {
+  document.removeEventListener('click', onGlobalClick)
+})
 
 function onContextMenuKeydown(e: KeyboardEvent) {
   const el = contextMenuRef.value
@@ -338,18 +483,34 @@ function setChannelRef(el: HTMLElement | null, isActive: boolean) {
   }
 }
 
-function scrollChannelIntoView(el: HTMLElement) {
+function scrollChannelIntoView(el: HTMLElement, center = false) {
   const container = bodyRef.value
   if (!container) return
   const ctRect = container.getBoundingClientRect()
   const elRect = el.getBoundingClientRect()
-  const targetTop = container.scrollTop + elRect.top - ctRect.top - ctRect.height / 2 + elRect.height / 2
+
+  if (center) {
+    const targetTop = container.scrollTop + elRect.top - ctRect.top - ctRect.height / 2 + elRect.height / 2
+    container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' })
+    return
+  }
+
+  // 仅在目标不完全可见时才滚动（贴边对齐），避免点击频道后列表“回正到中间”造成的抖动与误触其它频道
+  if (elRect.top >= ctRect.top && elRect.bottom <= ctRect.bottom) return
+  const margin = 8
+  const targetTop = elRect.top < ctRect.top
+    ? container.scrollTop + elRect.top - ctRect.top - margin
+    : container.scrollTop + elRect.bottom - ctRect.bottom + margin
   container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' })
 }
 
 watch(() => store.currentChannel, () => {
-  updateActiveSelection()
+  // 用户主动点击列表内频道时不滚动，避免点击后列表被强行回正/居中
+  const userClicked = pendingUserChannelClick
+  pendingUserChannelClick = false
+  updateActiveSelection(!userClicked)
   nextTick(() => {
+    if (userClicked) return
     if (currentChannelEl.value) scrollChannelIntoView(currentChannelEl.value)
   })
 })
@@ -358,12 +519,12 @@ watch(() => store.showChannelList, (show) => {
   if (show) {
     updateActiveSelection()
     nextTick(() => {
-      if (currentChannelEl.value) scrollChannelIntoView(currentChannelEl.value)
+      if (currentChannelEl.value) scrollChannelIntoView(currentChannelEl.value, true)
     })
   }
 })
 
-function updateActiveSelection() {
+function updateActiveSelection(scrollTabs = true) {
   if (!store.currentChannel) return
   for (let si = 0; si < subLineGroups.value.length; si++) {
     const sl = subLineGroups.value[si]
@@ -371,9 +532,11 @@ function updateActiveSelection() {
       if (sl.groups[gi].liveChannels.includes(store.currentChannel)) {
         activeSubLine.value = si
         activeCategory.value = gi
-        nextTick(() => {
-          scrollToActive()
-        })
+        if (scrollTabs) {
+          nextTick(() => {
+            scrollToActive()
+          })
+        }
         return
       }
     }
